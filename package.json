@@ -1,0 +1,15 @@
+{
+  "name": "dmx-brand-generation-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bitácora de experimentos de generación de marca con IA (Nimbus/Meridian). Ver README.md y ENTORNO.md.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "abc": "node experimentos/experiment-abc.mjs",
+    "ef": "node experimentos/experiment-ef.mjs",
+    "serve": "python3 experimentos/serve-nocache.py"
+  }
+}

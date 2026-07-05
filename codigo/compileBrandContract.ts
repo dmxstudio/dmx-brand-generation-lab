@@ -1,3 +1,18 @@
+// ─────────────────────────────────────────────────────────────────────────
+// EXCERPT DE REFERENCIA — no es ejecutable por sí solo.
+// Es la función REAL del producto, extraída de src/lib/bookData.ts del
+// prototipo (https://github.com/dmxstudio/dmx-aistudio-prototype). Depende de
+// tipos/helpers que NO están en este archivo:
+//   BrandSection, buildBookTokens(), buildBookFonts(), buildBookConfig()
+// Se incluye para mostrar QUÉ es el "contrato de marca" — el win del ensayo.
+//
+// ⚠️ GRIETA METODOLÓGICA RECONOCIDA: los experimentos de este repo NO importan
+// esta función. Los runners en ../experimentos/ contienen un PORT autónomo de
+// esta misma lógica (rampa de color, link de Google Fonts, logo, voz) para
+// poder correr sin el prototipo. Validan la IDEA del contrato, no este código
+// exacto. Ver ../experimentos/README.md.
+// ─────────────────────────────────────────────────────────────────────────
+
 // Google Fonts CSS2 @import URL desde los nombres de fuente declarados (todos del catálogo Google).
 function googleFontsUrl(fonts: string[]): string {
   if (!fonts.length) return ''

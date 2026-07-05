@@ -77,10 +77,25 @@ Arreglos baratos aplicados de paso: nombrar la fuente mono en el contrato, elimi
 
 ---
 
+## Limitaciones y confusores
+
+Este registro es un **ensayo honesto, no un experimento reproducible**. Las salvedades, explícitas:
+
+1. **Jueces = modelo, no humano.** Los paneles son agentes de Claude (Opus): opiniones estructuradas, no ground-truth. Prompts y salidas crudas en [`evals/`](evals/). El ojo humano contradijo al jurado varias veces; recalibrar la rúbrica para penalizar ruido cambió el veredicto — el instrumento es maleable.
+2. **No determinista.** La generación (Codex, sin seed) no se reproduce idéntica. `ENTORNO.md` fija versiones, no resultados.
+3. **Confusor en Meridian.** La gramática que derivó el sistema pedía explícitamente "consola / dashboard / tokens / tablas" (`experimentos/outputs/meridian-grammar.json`). Que Meridian saliera como dashboard **no prueba** "la estructura mata el alma"; en parte, esa gramática pidió un dashboard. La señal se apoya más en Nimbus, cuya gramática editorial también empeoró el resultado.
+4. **El "gate" no es enforcement.** El validador del section plan solo hacía match de strings genéricos y **nunca disparó** (ambos planes pasaron al primer intento). Su valor quedó sin probar; llamarlo "enforcement" sobrevende.
+5. **Los runners no ejecutan el contrato real.** Contienen un *port autónomo* de la lógica de `compileBrandContract` (para correr sin el prototipo). Para un repo cuya tesis es "el contrato es el producto", es una grieta reconocida: los experimentos validan la **idea** del contrato, no el código exacto del producto.
+6. **Métricas mecánicas ≠ calidad.** bytes, hues, sections, hover son señales débiles. La conclusión descansa sobre todo en el ojo humano.
+
+Por eso la conclusión se enuncia como **decisión ("no construir")**, no como prueba.
+
+---
+
 ## Conclusión
 
 1. **El contrato de marca (assets + voz) fue el control correcto.** Ese es el producto. Lo demás fue over-engineering.
-2. **Cada capa de máquina estructural (gramática → plan → primitivas) le quita el alma** y empuja el output hacia wireframe/dashboard. Probado en 3 rondas + el ojo de Luis + jurado recalibrado.
+2. **Cada capa de máquina estructural (gramática → plan → primitivas) le quita el alma** y empuja el output hacia wireframe/dashboard. Señal consistente en 3 rondas + el ojo de Luis + jurado recalibrado (con las salvedades de arriba).
 3. **Tensión alma vs distinción estructural.** El ojo pone el alma arriba → **la distinción debe venir del CONTENIDO** (ilustración, voz, paleta), **no del esqueleto**. A ya distingue por su CSS-art de café + voz de barista, no por su layout.
 
 ### Qué construir
@@ -88,7 +103,7 @@ Arreglos baratos aplicados de paso: nombrar la fuente mono en el contrato, elimi
 - Guardarraíles: garantizar que la página no salga incompleta y que respete los lineamientos de estilo.
 - Restraint como regla barata (útil como límite, insuficiente como palanca).
 
-### Qué NO construir (probado que daña o es innecesario)
+### Qué NO construir (que se observó dañino o innecesario)
 - ❌ Gramática de composición como capa obligatoria.
 - ❌ Section-plan con enforcement (el gate nunca se probó necesario).
 - ❌ Librería de primitivas de composición (YAGNI confirmado).

@@ -2,7 +2,7 @@
 
 Registro honesto de un experimento del estudio: **¿puede un sistema de IA generar sitios web que se sientan de _cada marca_ —no un molde genérico con dos pinturas— usando solo los datos aceptados del brief al estilo?**
 
-Seis rondas de generación controlada sobre dos marcas de prueba, medidas con paneles de jueces y con ojo humano. Este repo deja constancia del **camino, la tesis y las conclusiones**.
+Tres rondas metodológicas —cinco variantes (arms **A/B/C/E/F**) sobre dos marcas de prueba— evaluadas con paneles de jueces (agentes de Claude) y con ojo humano. Este repo deja constancia del **camino, la tesis y las conclusiones**.
 
 - **Nimbus** — café de especialidad, dirección cálida / editorial / artesanal.
 - **Meridian** — servicio de sistemas de marca, dirección técnica / fría / sistemática.
@@ -12,6 +12,20 @@ Seis rondas de generación controlada sobre dos marcas de prueba, medidas con pa
 > **La distinción de marca no vive en el esqueleto. Vive en el contenido: ilustración, voz, paleta.**
 
 📄 Detalle completo: [`BITACORA.md`](BITACORA.md) · 🔬 versión visual: [`bitacora.html`](bitacora.html)
+
+---
+
+## Estatus: ensayo honesto, no experimento "probado"
+
+Este repo documenta una **decisión de ingeniería bien razonada**, no un experimento de laboratorio reproducible. Antes de leer los números:
+
+- **Los jueces son agentes de Claude**, no evaluadores humanos ni externos — opiniones de modelo. Prompts, rúbricas y salidas crudas en [`evals/`](evals/). En varios puntos el **ojo humano contradijo al jurado** (el jurado premiaba densidad; el ojo prefería lo limpio).
+- **La generación LLM no es determinista** (sin seed). Esto es una corrida.
+- **Confusor reconocido:** la gramática de Meridian que derivó el sistema pedía explícitamente "consola / dashboard / tablas" ([`meridian-grammar.json`](experimentos/outputs/meridian-grammar.json)). Que Meridian saliera como dashboard **no prueba** "la estructura mata el alma" — en parte esa gramática pidió un dashboard. La señal se apoya más en Nimbus (gramática editorial), que también empeoró.
+- **El "gate" de planes** solo hacía match de strings y **nunca disparó** — no es enforcement probado.
+- **Los runners no ejecutan el `compileBrandContract` del producto:** contienen un *port autónomo* de esa lógica para correr sin el prototipo (ver [`experimentos/README.md`](experimentos/README.md)).
+
+Con esas salvedades: alcanza para decir **"decidimos no construir la maquinaria estructural"**, no para decir **"está probado"**.
 
 ---
 
@@ -51,16 +65,18 @@ Hay una **tensión real entre alma y distinción estructural**, y el ojo pone el
 README.md                     este resumen
 BITACORA.md                   el registro detallado, ronda por ronda
 bitacora.html                 la bitácora en versión visual (abrir en navegador)
-final/                        los ganadores consolarios (enfoque A)
+ENTORNO.md                    versiones (node, Codex CLI, modelo) y por qué no es determinista
+final/                        los ganadores consolidados (enfoque A) — solo la HOME; ver final/README.md
   nimbus.html · meridian.html
 experimentos/
-  experiment-abc.mjs          runner de las rondas 0-1 (A/B/C)
+  experiment-abc.mjs          runner de las rondas 0-1 (A/B/C) — usa un PORT del contrato, no el real
   experiment-ef.mjs           runner de la ronda 2 (E/F)
   serve-nocache.py            servidor local para revisar los outputs
   outputs/                    los 10 HTML generados + gramáticas + section plans (JSON)
+evals/                        evidencia auditable de los jueces (prompts, rúbricas, salidas crudas)
 codigo/
-  compileBrandContract.ts     el contrato de marca (el win real)
-  codex-bridge.ts             el puente local a Codex CLI (OAuth, reasoning high)
+  compileBrandContract.ts     el contrato de marca del producto (excerpt de referencia)
+  codex-bridge.ts             el puente local a Codex CLI (OAuth, reasoning high) — dev-only
 ```
 
 ## Reproducir

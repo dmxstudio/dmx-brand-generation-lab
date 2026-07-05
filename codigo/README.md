@@ -18,3 +18,5 @@ El puente local que conecta la app con **Codex CLI por OAuth (no API key)**. Es 
 - `spawn(..., { detached:true })` + kill del árbol de procesos al timeout (Codex es agéntico y deja hijos zombi si matas solo al padre).
 
 No contiene credenciales: los tokens viven en `CODEX_HOME` (fuera del repo, en `.gitignore`).
+
+> ⚠️ **Seguridad — dev-only.** El endpoint acepta `prompt`/`schema` arbitrarios y ejecuta `codex exec`. Está bien para uso local interno, pero **como patrón exportable no es seguro**: no tiene autenticación, ni límite de tamaño de body, ni aislamiento del proceso más allá de `CODEX_HOME` + sandbox read-only. No lo expongas en red sin agregar auth, rate-limit y validación de entrada.

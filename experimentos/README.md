@@ -2,6 +2,8 @@
 
 Runners de las rondas y sus outputs versionados como evidencia.
 
+> ⚠️ **Nota metodológica (grieta reconocida):** estos runners contienen un **port autónomo** de la lógica de `compileBrandContract` (rampa de color, `<link>` de Google Fonts, logo, voz) para poder correr sin el prototipo. **No importan la función real del producto** — ver [`../codigo/compileBrandContract.ts`](../codigo/compileBrandContract.ts). Validan la *idea* del contrato, no su código exacto. Además, la generación LLM **no es determinista** (sin seed): estos outputs son de una corrida, no reproducibles bit a bit. Ver [`../ENTORNO.md`](../ENTORNO.md).
+
 ## Los arms
 
 | Arm | Método |
