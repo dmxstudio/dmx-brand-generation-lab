@@ -1,0 +1,52 @@
+{
+  "brand_composition_archetype": "Editorial de barrio con mesa de cata: composición tipo revista artesanal, donde el sitio se siente como una visita guiada a una tostadora local. La estructura debe alternar relato humano, producto tangible y ritual de suscripción, evitando el patrón SaaS de hero-beneficios-pricing-testimonios.",
+  "layout_behavior": {
+    "grid": "Grid editorial asimétrico de 12 columnas en desktop, con bloques de imagen grandes, columnas estrechas de texto y módulos tipo ficha de origen/lote. En mobile, secuencia lineal con imágenes intercaladas cada 1-2 bloques para mantener presencia material del café.",
+    "alignment": "Alineación predominantemente izquierda, con desplazamientos leves entre texto e imagen para sensación editorial hecha a mano. Evitar centrado masivo de titulares y bloques perfectamente simétricos.",
+    "density": "Densidad media: suficiente aire para sentirse premium, pero con información concreta de origen, tueste, frecuencia y proceso visible. No usar tarjetas sueltas en exceso ni mucho espacio vacío tipo startup.",
+    "vertical_rhythm": "Ritmo de lectura pausado: hero contenido, franja sensorial, bloque de suscripción, historia del tueste, selección de cafés, barrio/comunidad y cierre de pedido. Alternar secciones altas con bandas compactas de detalles."
+  },
+  "hero_strategy": {
+    "allowed": [
+      "Hero editorial con foto real o generada de barra/tostador/mesa de café ocupando el fondo o una banda amplia; texto sobre la imagen o alineado en una columna sobria, sin card flotante.",
+      "Hero tipo portada de revista: nombre/oferta grande, subtítulo breve, detalles de suscripción como metadatos editoriales: frecuencia, tueste, entrega.",
+      "Hero con primer plano material: manos sirviendo, granos, bolsa de café, libreta de cata o tostadora; debe comunicar artesanía y cercanía desde el primer viewport."
+    ],
+    "forbidden": [
+      "Hero SaaS con gradiente abstracto, mockups de app, métricas grandes o ilustraciones vectoriales.",
+      "Hero corporativo centrado con titular genérico, tres beneficios y botón principal/secondary simétricos.",
+      "Split hero genérico con texto a la izquierda y tarjeta decorativa de producto a la derecha.",
+      "Hero oscuro, dramático o de lujo impersonal que parezca whisky, fintech premium o restaurante corporativo."
+    ]
+  },
+  "section_topology": {
+    "preferred_sequence": [
+      "Portada editorial con oferta literal de suscripción y señal visual del café/tostador.",
+      "Banda sensorial compacta: notas de sabor, tipo de tueste, origen o lote destacado.",
+      "Cómo funciona la suscripción en 3 pasos sobrios, con controles/frecuencias visibles, no como marketing genérico.",
+      "Selección actual de cafés o perfiles de sabor, presentados como fichas de cata editoriales.",
+      "Bloque humano: tostador, barrio, método artesanal, pequeñas tandas.",
+      "Prueba social local: clientes, cafetería, entregas de barrio o citas cortas.",
+      "Cierre de compra con plan recomendado, frecuencia y CTA directo."
+    ],
+    "avoid_sequence": [
+      "Hero abstracto.",
+      "Logos o métricas de confianza tempranas.",
+      "Grid de beneficios genéricos.",
+      "Pricing tipo SaaS antes de explicar café, ritual y tueste.",
+      "FAQ extensa antes de mostrar producto y origen."
+    ]
+  },
+  "surface_strategy": {
+    "backgrounds": "Fondos cálidos y táctiles: blanco roto, papel, crema tostada muy suave o tonos café claros usados con moderación. Deben sentirse como editorial impresa, no como plantilla beige plana.",
+    "cards": "Usar tarjetas solo para bolsas, lotes o planes. Deben parecer fichas de cata o etiquetas de empaque: bordes limpios, radios pequeños, tipografía editorial, metadatos visibles.",
+    "borders": "Bordes finos tipo regla editorial para separar secciones, columnas y fichas. Preferir líneas y divisores sobre sombras decorativas.",
+    "depth": "Profundidad mínima. Usar fotografía, textura sutil y jerarquía tipográfica en lugar de sombras grandes, glassmorphism o contenedores flotantes."
+  },
+  "cta_rhythm": {
+    "frequency": "CTA presente en hero, después de explicar el funcionamiento y en el cierre. Entre esos puntos, usar enlaces secundarios discretos hacia cafés actuales o método de tueste.",
+    "style": "Botones cálidos, sólidos y directos: 'Empezar suscripción', 'Elegir mi café', 'Ver cafés de este mes'. Deben sentirse como acción de compra local, no como demo de software.",
+    "avoid": "Evitar CTAs repetidos en cada sección, botones con gradientes, lenguaje de startup como 'Get started', y pares de CTA simétricos demasiado agresivos."
+  },
+  "rationale": "La marca combina especialidad, artesanía y cercanía de barrio; por eso la estructura debe comportarse como una pieza editorial de producto real, con fotos, fichas de cata, ritmo humano y detalles de proceso. El esqueleto fuerza materialidad y oficio antes que abstracción, métricas o estética corporativa."
+}

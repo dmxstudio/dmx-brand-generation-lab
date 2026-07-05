@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian - Brandbook vivo y sistemas de marca</title>
+  <meta name="description" content="Meridian convierte la coherencia de marca en un sistema vivo: reglas, activos, permisos, versiones y entregas gobernadas desde una sola consola.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-50: #eff2fd;
+      --brand-100: #dbe1fa;
+      --brand-200: #b7c4f5;
+      --brand-300: #8297ed;
+      --brand-400: #4c6ae6;
+      --brand-500: #2348e0;
+      --brand-600: #1836ad;
+      --brand-700: #122881;
+      --brand-800: #0d1d5d;
+      --brand-900: #08123a;
+      --brand: #2348e0;
+      --brand-ink: #122881;
+      --accent: #2348e0;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-text: 'Inter', system-ui, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-text);
+      color: #10141f;
+      background:
+        linear-gradient(90deg, rgba(8, 18, 58, .055) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(8, 18, 58, .045) 1px, transparent 1px),
+        #f8f9fc;
+      background-size: 72px 72px;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(20px, 1fr) minmax(0, 1440px) minmax(20px, 1fr);
+      border-bottom: 1px solid #d8deea;
+      background: rgba(248, 249, 252, .94);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      grid-column: 2;
+      min-height: 68px;
+      display: grid;
+      grid-template-columns: 2fr 7fr 3fr;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--brand-900);
+    }
+
+    .mk {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-left: 1px solid #d8deea;
+      padding-left: 20px;
+    }
+
+    nav a {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: #394150;
+    }
+
+    nav a:hover {
+      color: var(--brand);
+      border-color: var(--brand-200);
+      background: var(--brand-50);
+    }
+
+    .header-meta {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #4b5567;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #22a06b;
+      border: 1px solid #147a50;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      display: grid;
+      grid-template-columns: minmax(20px, 1fr) minmax(0, 1440px) minmax(20px, 1fr);
+      border-bottom: 1px solid #d8deea;
+    }
+
+    .wrap {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      padding: 72px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      letter-spacing: 0;
+      color: #0e1320;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5vw, 82px);
+      line-height: .94;
+      max-width: 760px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3vw, 48px);
+      line-height: 1;
+    }
+
+    h3 {
+      font-size: 18px;
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0;
+      color: #4b5567;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .button,
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid #aeb8cc;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .18s ease, color .18s ease, background-color .18s ease, border-color .18s ease;
+    }
+
+    .button.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .button:hover,
+    .text-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-50);
+    }
+
+    .button.primary:hover {
+      color: #fff;
+      background: var(--brand-600);
+      border-color: var(--brand-600);
+    }
+
+    .panel,
+    .module {
+      border: 1px solid #d8deea;
+      background: rgba(255, 255, 255, .82);
+    }
+
+    .panel-head,
+    .row,
+    .module {
+      padding: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid #d8deea;
+    }
+
+    .label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #596274;
+      text-transform: uppercase;
+    }
+
+    .value {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #10141f;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #126849;
+      text-transform: uppercase;
+    }
+
+    .status:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: #22a06b;
+      border: 1px solid #126849;
+    }
+
+    .hero .wrap {
+      min-height: calc(100vh - 68px);
+      padding-top: 36px;
+      padding-bottom: 40px;
+      align-items: start;
+    }
+
+    .side-index {
+      grid-column: span 2;
+      border-right: 1px solid #d8deea;
+      padding-right: 18px;
+      position: sticky;
+      top: 96px;
+    }
+
+    .side-index ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+      counter-reset: item;
+    }
+
+    .side-index a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e2e6ef;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #596274;
+    }
+
+    .side-index a:before {
+      counter-increment: item;
+      content: "0" counter(item);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .side-index a:hover {
+      color: #0e1320;
+      border-color: var(--brand-200);
+    }
+
+    .hero-copy {
+      grid-column: span 3;
+      display: grid;
+      gap: 22px;
+      align-content: start;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid #d8deea;
+    }
+
+    .hero-proof div {
+      padding: 14px;
+      border-right: 1px solid #d8deea;
+      background: #fff;
+    }
+
+    .hero-proof div:last-child {
+      border-right: 0;
+    }
+
+    .hero-proof strong {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: #0e1320;
+    }
+
+    .console {
+      grid-column: span 7;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      align-content: start;
+    }
+
+    .brandbook {
+      grid-column: span 7;
+      min-height: 240px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+    }
+
+    .live-specimen {
+      padding: 20px;
+      border-right: 1px solid #d8deea;
+      background:
+        linear-gradient(90deg, rgba(35, 72, 224, .12) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(35, 72, 224, .10) 1px, transparent 1px),
+        #fff;
+      background-size: 24px 24px;
+    }
+
+    .specimen-mark {
+      width: 138px;
+      height: 138px;
+      margin: 18px 0 22px;
+      background:
+        radial-gradient(circle at 50% 50%, #fff 0 29px, transparent 30px),
+        linear-gradient(180deg, var(--brand) 0 44%, transparent 44% 56%, var(--brand) 56% 100%);
+      border: 1px solid var(--brand);
+    }
+
+    .specimen-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(32px, 4vw, 58px);
+      line-height: .9;
+      color: var(--brand-900);
+    }
+
+    .token-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-left: 0;
+    }
+
+    .token {
+      min-height: 80px;
+      padding: 12px;
+      border-right: 1px solid #d8deea;
+      border-bottom: 1px solid #d8deea;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #fff;
+    }
+
+    .token:nth-child(3n) {
+      border-right: 0;
+    }
+
+    .swatch {
+      width: 100%;
+      height: 24px;
+      border: 1px solid rgba(8, 18, 58, .16);
+    }
+
+    .t1 { background: var(--brand); }
+    .t2 { background: var(--brand-100); }
+    .t3 { background: var(--brand-900); }
+    .t4 { background: #ffffff; }
+    .t5 { background: #eef1f6; }
+    .t6 { background: #10141f; }
+
+    .mini-panel {
+      grid-column: span 7;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid #d8deea;
+      background: #fff;
+    }
+
+    .mini-panel .row {
+      border-right: 1px solid #d8deea;
+    }
+
+    .mini-panel .row:last-child {
+      border-right: 0;
+    }
+
+    .section-title {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+      align-items: end;
+      padding-bottom: 8px;
+    }
+
+    .section-title .copy {
+      grid-column: span 6;
+    }
+
+    .section-title p {
+      grid-column: 8 / span 5;
+    }
+
+    .system-table {
+      grid-column: span 8;
+      border: 1px solid #d8deea;
+      background: #fff;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1.3fr 1fr 1fr .8fr;
+      border-bottom: 1px solid #d8deea;
+      min-height: 64px;
+    }
+
+    .table-row:last-child {
+      border-bottom: 0;
+    }
+
+    .table-row > div {
+      padding: 13px 14px;
+      border-right: 1px solid #d8deea;
+      font-size: 13px;
+      color: #394150;
+    }
+
+    .table-row > div:last-child {
+      border-right: 0;
+    }
+
+    .table-head > div {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #596274;
+      background: #f1f4fa;
+    }
+
+    .metadata {
+      grid-column: span 4;
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid #d8deea;
+      background: #fff;
+      padding: 16px;
+    }
+
+    .bar {
+      grid-column: 1 / -1;
+      height: 8px;
+      background: #e7ebf3;
+      border: 1px solid #d8deea;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--brand);
+    }
+
+    .workflow {
+      background: #ffffff;
+    }
+
+    .timeline {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid #d8deea;
+    }
+
+    .station {
+      min-height: 310px;
+      padding: 18px;
+      border-right: 1px solid #d8deea;
+      background:
+        linear-gradient(180deg, #f9fafc 0, #fff 100%);
+    }
+
+    .station:last-child {
+      border-right: 0;
+    }
+
+    .station-num {
+      font-family: var(--font-mono);
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 26px;
+    }
+
+    .station ul,
+    .checklist,
+    .activity {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .station li,
+    .checklist li,
+    .activity li {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 10px;
+      font-size: 13px;
+      color: #394150;
+      line-height: 1.4;
+    }
+
+    .station li span,
+    .checklist li span,
+    .activity li span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #596274;
+      text-transform: uppercase;
+    }
+
+    .workflow-cta {
+      grid-column: span 12;
+      display: flex;
+      justify-content: flex-start;
+      padding-top: 8px;
+    }
+
+    .lab-left,
+    .lab-right {
+      grid-column: span 6;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .type-specimen {
+      padding: 20px;
+      min-height: 290px;
+    }
+
+    .type-line {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: #0e1320;
+      line-height: .95;
+      margin-top: 16px;
+    }
+
+    .type-line.a { font-size: 54px; }
+    .type-line.b { font-size: 34px; font-weight: 600; }
+    .type-line.c { font-family: var(--font-text); font-size: 18px; font-weight: 500; line-height: 1.35; }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid #d8deea;
+      background: #fff;
+    }
+
+    .color-cell {
+      min-height: 92px;
+      padding: 10px;
+      border-right: 1px solid #d8deea;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .color-cell:last-child {
+      border-right: 0;
+    }
+
+    .preview-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .channel-preview {
+      min-height: 150px;
+      padding: 14px;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .wire {
+      display: grid;
+      gap: 7px;
+    }
+
+    .wire span {
+      display: block;
+      height: 10px;
+      border: 1px solid #d8deea;
+      background: #f1f4fa;
+    }
+
+    .wire span:nth-child(1) { width: 70%; background: var(--brand); }
+    .wire span:nth-child(2) { width: 100%; }
+    .wire span:nth-child(3) { width: 86%; }
+
+    .logo-variants {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid #d8deea;
+      background: #fff;
+    }
+
+    .logo-box {
+      min-height: 120px;
+      display: grid;
+      place-items: center start;
+      padding: 16px;
+      border-right: 1px solid #d8deea;
+    }
+
+    .logo-box:last-child {
+      border-right: 0;
+      background: #08123a;
+      color: #fff;
+    }
+
+    .mini-mark {
+      width: 54px;
+      height: 54px;
+      background:
+        linear-gradient(180deg, var(--brand) 0 40%, transparent 40% 58%, var(--brand) 58% 100%);
+      border: 1px solid var(--brand);
+    }
+
+    .inspector {
+      grid-column: span 12;
+      border: 1px solid #d8deea;
+      background: #0e1320;
+      color: #eef1f6;
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr;
+    }
+
+    .inspector-grid div {
+      padding: 16px;
+      border-right: 1px solid #30394c;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .inspector-grid div:last-child {
+      border-right: 0;
+    }
+
+    .dark {
+      background: #0e1320;
+      color: #eef1f6;
+      border-bottom-color: #30394c;
+    }
+
+    .dark h2,
+    .dark h3 {
+      color: #fff;
+    }
+
+    .dark p {
+      color: #b9c1d0;
+    }
+
+    .dark .eyebrow {
+      color: var(--brand-300);
+    }
+
+    .permissions {
+      grid-column: span 8;
+      border: 1px solid #30394c;
+      background: #121827;
+    }
+
+    .perm-row {
+      display: grid;
+      grid-template-columns: 1.1fr .85fr .85fr .85fr .85fr .85fr .85fr .85fr;
+      border-bottom: 1px solid #30394c;
+    }
+
+    .perm-row:last-child {
+      border-bottom: 0;
+    }
+
+    .perm-row div {
+      min-height: 52px;
+      padding: 12px;
+      border-right: 1px solid #30394c;
+      font-size: 12px;
+      color: #c6cedd;
+    }
+
+    .perm-row div:last-child {
+      border-right: 0;
+    }
+
+    .perm-head div {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #8f9bb0;
+      background: #171f31;
+    }
+
+    .activity-rail {
+      grid-column: span 4;
+      border: 1px solid #30394c;
+      background: #121827;
+      padding: 18px;
+    }
+
+    .activity li {
+      grid-template-columns: 74px 1fr;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #30394c;
+      color: #c6cedd;
+    }
+
+    .distribution {
+      grid-column: span 12;
+      border: 1px solid #d8deea;
+      background: #fff;
+      overflow: auto;
+    }
+
+    .dist-row {
+      min-width: 980px;
+      display: grid;
+      grid-template-columns: 1.3fr repeat(7, 1fr);
+      border-bottom: 1px solid #d8deea;
+    }
+
+    .dist-row:last-child {
+      border-bottom: 0;
+    }
+
+    .dist-row div {
+      padding: 13px;
+      border-right: 1px solid #d8deea;
+      font-size: 12px;
+      color: #394150;
+    }
+
+    .dist-row div:last-child {
+      border-right: 0;
+    }
+
+    .dist-head div {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #596274;
+      text-transform: uppercase;
+      background: #f1f4fa;
+    }
+
+    .tag {
+      display: inline-flex;
+      min-height: 22px;
+      align-items: center;
+      padding: 0 8px;
+      border: 1px solid #c8d0df;
+      background: #f8f9fc;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #394150;
+      text-transform: uppercase;
+    }
+
+    .activation {
+      background: #f1f4fa;
+    }
+
+    .activation-copy {
+      grid-column: span 4;
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+
+    .activation-panel {
+      grid-column: span 8;
+      border: 1px solid #d8deea;
+      background: #fff;
+    }
+
+    .activation-panel .checklist {
+      margin: 0;
+    }
+
+    .activation-panel li {
+      grid-template-columns: 48px 1fr 120px;
+      gap: 14px;
+      padding: 18px;
+      border-bottom: 1px solid #d8deea;
+      align-items: center;
+    }
+
+    .activation-panel li:last-child {
+      border-bottom: 0;
+    }
+
+    .step-id {
+      font-family: var(--font-mono);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    footer {
+      display: grid;
+      grid-template-columns: minmax(20px, 1fr) minmax(0, 1440px) minmax(20px, 1fr);
+      background: #0e1320;
+      color: #c6cedd;
+    }
+
+    .footer-inner {
+      grid-column: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 0;
+      border-top: 1px solid #30394c;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    @media (max-width: 980px) {
+      .header-inner {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px 0;
+      }
+
+      nav {
+        padding-left: 0;
+        border-left: 0;
+        overflow-x: auto;
+      }
+
+      .header-meta {
+        justify-self: start;
+      }
+
+      .wrap,
+      .hero .wrap {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 44px 0;
+        min-height: auto;
+      }
+
+      .side-index,
+      .hero-copy,
+      .console,
+      .section-title,
+      .section-title .copy,
+      .section-title p,
+      .system-table,
+      .metadata,
+      .timeline,
+      .workflow-cta,
+      .lab-left,
+      .lab-right,
+      .inspector,
+      .permissions,
+      .activity-rail,
+      .distribution,
+      .activation-copy,
+      .activation-panel {
+        grid-column: 1;
+      }
+
+      .side-index {
+        position: static;
+        border-right: 0;
+        padding-right: 0;
+        border-bottom: 1px solid #d8deea;
+        padding-bottom: 12px;
+        overflow-x: auto;
+      }
+
+      .side-index ol {
+        display: flex;
+        min-width: 720px;
+      }
+
+      .side-index a {
+        width: 120px;
+      }
+
+      .section-title {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .brandbook,
+      .timeline,
+      .inspector-grid,
+      .preview-stack {
+        grid-template-columns: 1fr;
+      }
+
+      .live-specimen {
+        border-right: 0;
+        border-bottom: 1px solid #d8deea;
+      }
+
+      .mini-panel,
+      .hero-proof,
+      .color-grid,
+      .logo-variants {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mini-panel .row,
+      .hero-proof div,
+      .station,
+      .logo-box {
+        border-right: 0;
+        border-bottom: 1px solid #d8deea;
+      }
+
+      .table-row {
+        grid-template-columns: 1fr;
+      }
+
+      .table-row > div {
+        border-right: 0;
+        border-bottom: 1px solid #d8deea;
+      }
+
+      .table-row > div:last-child {
+        border-bottom: 0;
+      }
+
+      .perm-row {
+        min-width: 860px;
+      }
+
+      .permissions {
+        overflow: auto;
+      }
+
+      .activation-panel li {
+        grid-template-columns: 42px 1fr;
+      }
+
+      .activation-panel li .tag {
+        grid-column: 2;
+        width: fit-content;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        background-size: 48px 48px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .site-header,
+      section,
+      footer {
+        grid-template-columns: 16px minmax(0, 1fr) 16px;
+      }
+
+      .hero-proof,
+      .mini-panel,
+      .token-matrix,
+      .color-grid,
+      .logo-variants {
+        grid-template-columns: 1fr;
+      }
+
+      .token,
+      .color-cell {
+        border-right: 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Meridian inicio">
+        <svg class="mk" viewBox="0 0 400 400" aria-hidden="true"><path fill="#2348E0" d="M382.551 170 A185 185 0 0 0 230 17.449 L230 124 L170 124 L170 17.449 A185 185 0 0 0 17.449 170 Z"/><path fill="#2348E0" d="M382.551 230 A185 185 0 0 1 17.449 230 Z"/></svg>
+        Meridian
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="producto.html">Producto</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <div class="header-meta"><span class="dot"></span> Sistema activo v4.2</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="wrap">
+        <aside class="side-index" aria-label="Índice de sistema">
+          <ol>
+            <li><a href="#inicio">Consola</a></li>
+            <li><a href="#mapa">Mapa</a></li>
+            <li><a href="#flujo">Flujo</a></li>
+            <li><a href="#specimen">Specimen</a></li>
+            <li><a href="#governance">Governance</a></li>
+            <li><a href="#entrega">Entrega</a></li>
+            <li><a href="#activacion">Activación</a></li>
+          </ol>
+        </aside>
+
+        <div class="hero-copy">
+          <div>
+            <p class="eyebrow">Aligned by design</p>
+            <h1 id="hero-title">La coherencia de marca como sistema vivo.</h1>
+          </div>
+          <p>Meridian convierte identidad, reglas, activos y permisos en una consola gobernable. La marca deja de depender de PDFs sueltos porque cada decisión queda conectada con su uso real.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#activacion">Solicitar demo de sistema</a>
+            <a class="text-link" href="#mapa">Ver sistema</a>
+          </div>
+          <div class="hero-proof" aria-label="Estado del sistema">
+            <div><span class="label">Versión</span><strong>4.2</strong></div>
+            <div><span class="label">Canales</span><strong>18</strong></div>
+            <div><span class="label">Aprobación</span><strong>96%</strong></div>
+          </div>
+        </div>
+
+        <div class="console" aria-label="Brandbook vivo de Meridian">
+          <div class="panel brandbook">
+            <div class="live-specimen">
+              <div class="label">Brandbook vivo / Meridian Core</div>
+              <div class="specimen-mark" aria-hidden="true"></div>
+              <div class="specimen-title">Coherencia hecha simple</div>
+            </div>
+            <div class="token-matrix">
+              <div class="token"><span>brand</span><span class="swatch t1"></span><b>#2348E0</b></div>
+              <div class="token"><span>paper</span><span class="swatch t2"></span><b>#DBE1FA</b></div>
+              <div class="token"><span>ink</span><span class="swatch t3"></span><b>#08123A</b></div>
+              <div class="token"><span>surface</span><span class="swatch t4"></span><b>#FFFFFF</b></div>
+              <div class="token"><span>line</span><span class="swatch t5"></span><b>#EEF1F6</b></div>
+              <div class="token"><span>text</span><span class="swatch t6"></span><b>#10141F</b></div>
+            </div>
+          </div>
+          <div class="mini-panel">
+            <div class="row"><span class="label">Estado</span><br><span class="status">Publicado</span></div>
+            <div class="row"><span class="label">Assets recientes</span><br><span class="value">Logo, pitch, UI kit</span></div>
+            <div class="row"><span class="label">Owners</span><br><span class="value">Marca, Producto, Legal</span></div>
+            <div class="row"><span class="label">Canales</span><br><span class="value">Web, App, Ventas, Eventos</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapa" aria-labelledby="mapa-title">
+      <div class="wrap">
+        <div class="section-title">
+          <div class="copy">
+            <p class="eyebrow">01 / Mapa del sistema de identidad</p>
+            <h2 id="mapa-title">La marca ordenada como arquitectura gobernable.</h2>
+          </div>
+          <p>Meridian muestra qué existe, quién lo controla, dónde se usa, qué regla aplica y qué parte requiere revisión. Así la coherencia se vuelve visible antes de que aparezca la deriva.</p>
+        </div>
+
+        <div class="system-table">
+          <div class="table-row table-head">
+            <div>Territorio</div><div>Regla activa</div><div>Asset</div><div>Owner</div><div>Criticidad</div>
+          </div>
+          <div class="table-row">
+            <div>Identidad verbal</div><div>Voz clara, confiada y humana</div><div>Guía de mensajes</div><div>Brand Lead</div><div>Alta</div>
+          </div>
+          <div class="table-row">
+            <div>Sistema visual</div><div>Tokens cobalto, papel, tinta y línea</div><div>Kit maestro</div><div>Design Ops</div><div>Alta</div>
+          </div>
+          <div class="table-row">
+            <div>Componentes</div><div>Uso por canal y densidad</div><div>UI library</div><div>Producto</div><div>Media</div>
+          </div>
+          <div class="table-row">
+            <div>Permisos</div><div>Aprobación por scope</div><div>Matriz RACI</div><div>Operaciones</div><div>Alta</div>
+          </div>
+        </div>
+
+        <aside class="metadata" aria-label="Metadata del sistema">
+          <div class="metric"><span class="label">Cobertura</span><strong>84%</strong><div class="bar"><span style="width:84%"></span></div></div>
+          <div class="metric"><span class="label">Gaps abiertos</span><strong>12</strong><div class="bar"><span style="width:38%"></span></div></div>
+          <div class="metric"><span class="label">Dependencias</span><strong>31</strong><div class="bar"><span style="width:62%"></span></div></div>
+          <div class="metric"><span class="label">Canales críticos</span><strong>6</strong><div class="bar"><span style="width:52%"></span></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="workflow" id="flujo" aria-labelledby="flujo-title">
+      <div class="wrap">
+        <div class="section-title">
+          <div class="copy">
+            <p class="eyebrow">02 / Crear, gobernar, distribuir, actualizar</p>
+            <h2 id="flujo-title">Cada decisión se convierte en regla trazable.</h2>
+          </div>
+          <p>El proceso conecta criterio, responsables y publicación. Una actualización de marca entra como decisión, sale como activo disponible y conserva el historial que explica el porqué.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="station">
+            <div class="station-num">01</div>
+            <h3>Brief</h3>
+            <ul>
+              <li><span>Entrada</span>Necesidad de canal, campaña o producto.</li>
+              <li><span>Dueño</span>Marca y equipo solicitante.</li>
+              <li><span>Bloqueo</span>Contexto incompleto.</li>
+            </ul>
+          </article>
+          <article class="station">
+            <div class="station-num">02</div>
+            <h3>Criterio</h3>
+            <ul>
+              <li><span>Entrada</span>Regla existente o nueva excepción.</li>
+              <li><span>Dueño</span>Design Ops.</li>
+              <li><span>Bloqueo</span>Contraste, tono o scope fuera de rango.</li>
+            </ul>
+          </article>
+          <article class="station">
+            <div class="station-num">03</div>
+            <h3>Aprobación</h3>
+            <ul>
+              <li><span>Entrada</span>Specimen y asset versionado.</li>
+              <li><span>Dueño</span>Brand Lead y Legal.</li>
+              <li><span>Bloqueo</span>Uso sin owner visible.</li>
+            </ul>
+          </article>
+          <article class="station">
+            <div class="station-num">04</div>
+            <h3>Publicación</h3>
+            <ul>
+              <li><span>Salida</span>Regla, asset y paquete distribuido.</li>
+              <li><span>Dueño</span>Operaciones.</li>
+              <li><span>Bloqueo</span>Dependencia no sincronizada.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="workflow-cta">
+          <a class="button" href="#activacion">Auditar marca</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="specimen" aria-labelledby="specimen-title">
+      <div class="wrap">
+        <div class="section-title">
+          <div class="copy">
+            <p class="eyebrow">03 / Specimen técnico</p>
+            <h2 id="specimen-title">Tokens auditables, variantes claras y previews por canal.</h2>
+          </div>
+          <p>El sistema visual se prueba como herramienta de implementación: escalas, contraste, variantes y restricciones quedan listas para producto, marketing y comunicación interna.</p>
+        </div>
+
+        <div class="lab-left">
+          <div class="panel type-specimen">
+            <span class="label">Tipografía</span>
+            <div class="type-line a">Space Grotesk 700</div>
+            <div class="type-line b">Titulares precisos con ritmo editorial</div>
+            <div class="type-line c">Inter mantiene lectura clara en documentación, tablas y superficies de operación.</div>
+          </div>
+          <div class="color-grid">
+            <div class="color-cell" style="background:#2348e0;color:#fff">brand<b>#2348E0</b></div>
+            <div class="color-cell" style="background:#eff2fd">brand-50<b>#EFF2FD</b></div>
+            <div class="color-cell" style="background:#122881;color:#fff">brand-ink<b>#122881</b></div>
+            <div class="color-cell" style="background:#f8f9fc">paper<b>#F8F9FC</b></div>
+            <div class="color-cell" style="background:#10141f;color:#fff">text<b>#10141F</b></div>
+          </div>
+        </div>
+
+        <div class="lab-right">
+          <div class="logo-variants">
+            <div class="logo-box"><div><div class="mini-mark"></div><p class="label">Primary</p></div></div>
+            <div class="logo-box"><div><div class="mini-mark" style="background:linear-gradient(180deg,#08123a 0 40%,transparent 40% 58%,#08123a 58% 100%);border-color:#08123a"></div><p class="label">Ink</p></div></div>
+            <div class="logo-box"><div><div class="mini-mark" style="background:linear-gradient(180deg,#fff 0 40%,transparent 40% 58%,#fff 58% 100%);border-color:#fff"></div><p class="label" style="color:#c6cedd">Reverse</p></div></div>
+          </div>
+          <div class="preview-stack">
+            <div class="panel channel-preview">
+              <span class="label">Producto</span>
+              <div class="wire"><span></span><span></span><span></span></div>
+            </div>
+            <div class="panel channel-preview">
+              <span class="label">Ventas</span>
+              <div class="wire"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector">
+          <div class="panel-head">
+            <span class="label" style="color:#b9c1d0">Inspector semántico</span>
+            <span class="value" style="color:#fff">token.button.primary / aprobado</span>
+          </div>
+          <div class="inspector-grid">
+            <div>--brand: #2348e0;<br>--font-display: 'Space Grotesk';<br>--component-density: technical;</div>
+            <div>Uso: CTA primario, links activos, estados de selección.</div>
+            <div>Restricción: no aplicar sobre superficies con contraste menor a AA.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark" id="governance" aria-labelledby="governance-title">
+      <div class="wrap">
+        <div class="section-title">
+          <div class="copy">
+            <p class="eyebrow">04 / Governance premium</p>
+            <h2 id="governance-title">Control real para equipos que comparten marca.</h2>
+          </div>
+          <p>Meridian registra responsables, scopes, versiones y aprobaciones. La marca puede crecer entre equipos y canales sin perder criterio ni trazabilidad.</p>
+        </div>
+
+        <div class="permissions">
+          <div class="perm-row perm-head">
+            <div>Rol</div><div>Core</div><div>Assets</div><div>Tokens</div><div>Legal</div><div>CMS</div><div>DAM</div><div>Audit</div>
+          </div>
+          <div class="perm-row">
+            <div>Brand Lead</div><div>Editar</div><div>Aprobar</div><div>Aprobar</div><div>Revisar</div><div>Publicar</div><div>Publicar</div><div>Total</div>
+          </div>
+          <div class="perm-row">
+            <div>Design Ops</div><div>Editar</div><div>Editar</div><div>Editar</div><div>Lectura</div><div>Sync</div><div>Sync</div><div>Total</div>
+          </div>
+          <div class="perm-row">
+            <div>Producto</div><div>Lectura</div><div>Solicitar</div><div>Usar</div><div>Lectura</div><div>Publicar</div><div>Lectura</div><div>Parcial</div>
+          </div>
+          <div class="perm-row">
+            <div>Agencia</div><div>Lectura</div><div>Descargar</div><div>Usar</div><div>Sin acceso</div><div>Sin acceso</div><div>Paquete</div><div>Parcial</div>
+          </div>
+        </div>
+
+        <aside class="activity-rail">
+          <h3>Actividad reciente</h3>
+          <ul class="activity">
+            <li><span>09:40</span>Logo reverse aprobado para eventos.</li>
+            <li><span>11:15</span>Token brand-600 sincronizado con UI kit.</li>
+            <li><span>13:20</span>Pitch deck bloqueado por versión anterior.</li>
+            <li><span>16:05</span>Guía verbal publicada en canales internos.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="entrega" aria-labelledby="entrega-title">
+      <div class="wrap">
+        <div class="section-title">
+          <div class="copy">
+            <p class="eyebrow">05 / Entrega e integraciones</p>
+            <h2 id="entrega-title">El sistema sale hacia el trabajo diario.</h2>
+          </div>
+          <p>Links vivos, embeds, paquetes descargables y handoff técnico reducen archivos sueltos y versiones contradictorias. Cada destino recibe lo que necesita y conserva conexión con la fuente.</p>
+        </div>
+
+        <div class="distribution" aria-label="Matriz de distribución">
+          <div class="dist-row dist-head">
+            <div>Destino</div><div>Link vivo</div><div>Embed</div><div>Paquete</div><div>Figma</div><div>CMS</div><div>DAM</div><div>Handoff</div>
+          </div>
+          <div class="dist-row">
+            <div>Equipos internos</div><div><span class="tag">Activo</span></div><div><span class="tag">Guía</span></div><div><span class="tag">Base</span></div><div><span class="tag">Sync</span></div><div><span class="tag">Lectura</span></div><div><span class="tag">Assets</span></div><div><span class="tag">Docs</span></div>
+          </div>
+          <div class="dist-row">
+            <div>Agencias</div><div><span class="tag">Scope</span></div><div><span class="tag">No</span></div><div><span class="tag">Campaña</span></div><div><span class="tag">Kit</span></div><div><span class="tag">No</span></div><div><span class="tag">Limitado</span></div><div><span class="tag">Brief</span></div>
+          </div>
+          <div class="dist-row">
+            <div>Producto</div><div><span class="tag">Activo</span></div><div><span class="tag">Tokens</span></div><div><span class="tag">UI</span></div><div><span class="tag">Sync</span></div><div><span class="tag">Release</span></div><div><span class="tag">Iconos</span></div><div><span class="tag">Specs</span></div>
+          </div>
+          <div class="dist-row">
+            <div>Ventas y partners</div><div><span class="tag">Activo</span></div><div><span class="tag">Deck</span></div><div><span class="tag">Kit</span></div><div><span class="tag">No</span></div><div><span class="tag">No</span></div><div><span class="tag">Media</span></div><div><span class="tag">Uso</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="activation" id="activacion" aria-labelledby="activacion-title">
+      <div class="wrap">
+        <div class="activation-copy">
+          <div>
+            <p class="eyebrow">06 / Activación final</p>
+            <h2 id="activacion-title">Demo guiada del sistema.</h2>
+          </div>
+          <p>Revisamos el estado actual de tu marca y mostramos cómo quedaría gobernada dentro de Meridian: reglas claras, assets conectados, owners visibles y publicación controlada.</p>
+          <a class="button primary" href="#inicio">Solicitar demo guiada</a>
+        </div>
+
+        <div class="activation-panel">
+          <div class="panel-head">
+            <span class="label">Checklist de activación</span>
+            <span class="status">Listo para revisión</span>
+          </div>
+          <ul class="checklist">
+            <li><span class="step-id">01</span>Auditoría inicial de marca<span class="tag">Diagnóstico</span></li>
+            <li><span class="step-id">02</span>Mapa de identidad y dependencias<span class="tag">Arquitectura</span></li>
+            <li><span class="step-id">03</span>Migración de assets y versiones<span class="tag">Repositorio</span></li>
+            <li><span class="step-id">04</span>Setup de governance y permisos<span class="tag">Control</span></li>
+            <li><span class="step-id">05</span>Publicación del brandbook vivo<span class="tag">Entrega</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Meridian / Aligned by design</span>
+      <span>Sistema de marca + brandbook digital vivo</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "sections": [
+    {
+      "primitive": "EditorialSpread",
+      "section_purpose": "Portada editorial de Nimbus: presentar la suscripción de café de especialidad con una imagen material de mesa de cata o tostador, titular sobrio, subtítulo breve y metadatos editoriales visibles: frecuencia, tueste artesanal y entrega local. CTA principal: Empezar suscripción."
+    },
+    {
+      "primitive": "Bleed",
+      "section_purpose": "Franja sensorial a todo el ancho: una sola imagen amplia de granos, extracción o manos sirviendo café para dar respiro visual y reforzar la artesanía sin añadir beneficios ni métricas."
+    },
+    {
+      "primitive": "Split",
+      "section_purpose": "Explicar el ritual de suscripción en dos columnas asimétricas: cómo se elige el café, cuándo se tuesta y cómo llega. Apoyo visual con ficha editorial de origen/lote, no tarjeta decorativa."
+    },
+    {
+      "primitive": "SlowStack",
+      "section_purpose": "Mostrar hasta cuatro pasos pausados del proceso de tueste artesanal: selección, tueste, reposo y envío. Cada paso debe tener aire vertical y una frase concreta, sin convertirlo en lista de beneficios SaaS."
+    },
+    {
+      "primitive": "ProofBand",
+      "section_purpose": "Cerrar con una sola prueba tangible de producto: el café del mes con origen, notas de cata, perfil de tueste y CTA directo: Ver cafés de este mes o Elegir mi café."
+    }
+  ]
+}

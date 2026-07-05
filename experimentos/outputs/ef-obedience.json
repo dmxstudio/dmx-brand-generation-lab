@@ -1,0 +1,56 @@
+{
+  "nimbus": {
+    "E": {
+      "bytes": 20867,
+      "hues": 11,
+      "sections": 5,
+      "tables": 0,
+      "hover": 4,
+      "placeholder": false,
+      "planSecs": 5
+    },
+    "F": {
+      "bytes": 21853,
+      "hues": 12,
+      "sections": 5,
+      "tables": 0,
+      "hover": 3,
+      "placeholder": false,
+      "planSecs": 5,
+      "primsUsed": [
+        "EditorialSpread",
+        "Bleed",
+        "Split",
+        "SlowStack",
+        "ProofBand"
+      ]
+    }
+  },
+  "meridian": {
+    "E": {
+      "bytes": 19490,
+      "hues": 16,
+      "sections": 5,
+      "tables": 0,
+      "hover": 2,
+      "placeholder": false,
+      "planSecs": 5
+    },
+    "F": {
+      "bytes": 20412,
+      "hues": 25,
+      "sections": 5,
+      "tables": 0,
+      "hover": 3,
+      "placeholder": false,
+      "planSecs": 5,
+      "primsUsed": [
+        "Split",
+        "SystemMap",
+        "TechnicalGrid",
+        "ProcessRail",
+        "StructuredSurface"
+      ]
+    }
+  }
+}

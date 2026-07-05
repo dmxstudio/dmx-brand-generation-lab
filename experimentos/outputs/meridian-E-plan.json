@@ -1,0 +1,24 @@
+{
+  "sections": [
+    {
+      "section_type": "Hero / Consola de brandbook vivo",
+      "purpose": "Presentar a Meridian como una herramienta profesional para gobernar identidad, no como una consultora decorativa. H1 directo: “Sistemas de marca que se operan, no se archivan”. Composición en 12 columnas: índice lateral breve, columna de decisión estratégica y superficie principal con preview del brandbook digital: reglas, tokens, usos y assets. CTA único: “Solicitar demo”."
+    },
+    {
+      "section_type": "Sistema / De estrategia a reglas aplicables",
+      "purpose": "Mostrar una sola idea: Meridian convierte decisiones de marca en reglas operativas. Usar una matriz limpia de 4 filas: principio, regla visual, aplicación, responsable. Sin métricas falsas; solo relaciones claras entre criterio de marca y ejecución diaria."
+    },
+    {
+      "section_type": "Brandbook Vivo / Fuente única de verdad",
+      "purpose": "Demostrar el producto central: un brandbook digital que versiona identidad, activos y criterios de uso. Layout tipo documentación técnica con tabs visibles: Identidad, Tokens, Componentes, Assets. La sección debe sentirse como specimen funcional, no como dashboard de relleno."
+    },
+    {
+      "section_type": "Workflow / Auditoría, sistema, activación",
+      "purpose": "Explicar el proceso con tres pasos estrictos y accionables: auditar inconsistencias, construir el sistema, activar el brandbook con equipos. Incluir un CTA contextual sobrio: “Auditar marca”. Mantener aire amplio entre pasos para que no parezca timeline genérico."
+    },
+    {
+      "section_type": "Cierre / Gobernanza de marca",
+      "purpose": "Cerrar con una propuesta clara: Meridian mantiene la identidad usable, consistente y lista para escalar. Composición mínima: titular, una frase de soporte y CTA final “Activar brandbook”. Sin métricas, sin logos de relleno, sin repetición del hero."
+    }
+  ]
+}

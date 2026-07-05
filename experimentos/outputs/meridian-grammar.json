@@ -1,0 +1,54 @@
+{
+  "brand_composition_archetype": "Consola editorial de sistema vivo: una interfaz de brand operations premium que combina índice técnico, specimen visual y paneles de control. La composición debe sentirse más como una herramienta profesional para gobernar identidad que como una landing SaaS genérica.",
+  "layout_behavior": {
+    "grid": "Retícula modular explícita de 12 columnas en desktop con subgrids de 4/6/8; en mobile, una columna con bloques apilados tipo documentación técnica. Usar líneas guía, divisores finos y módulos de ancho controlado para reforzar precisión.",
+    "alignment": "Alineación izquierda estricta. Evitar centrados ornamentales. Titulares, métricas, navegación y CTAs deben anclarse a ejes visibles y compartir baseline cuando sea posible.",
+    "density": "Media-alta, con información compacta y escaneable. Priorizar tablas, matrices, previews de sistemas, listas numeradas y paneles funcionales sobre grandes bloques emocionales o storytelling blando.",
+    "vertical_rhythm": "Ritmo por bandas técnicas: hero compacto, luego módulos densos con cortes claros. Espaciado consistente, no expansivo; cada sección debe parecer parte de un sistema operativo de marca."
+  },
+  "hero_strategy": {
+    "allowed": [
+      "Hero tipo dashboard/editor: H1 directo + panel visual dominante de brandbook vivo, tokens, reglas, assets y estados de aprobación.",
+      "Hero con navegación lateral o índice superior persistente que sugiera producto profesional desde el primer viewport.",
+      "Hero dividido por función, no por marketing: columna de decisión estratégica y superficie principal con specimen técnico o consola de marca.",
+      "Hero con proof estructural temprano: mini matriz de componentes, versión de brandbook, governance status, canales o roles visibles."
+    ],
+    "forbidden": [
+      "Hero genérico SaaS con gradiente abstracto, cards flotantes y promesa emocional centrada.",
+      "Hero cálido/artesanal con texturas orgánicas, ilustraciones manuales o lenguaje de estudio boutique.",
+      "Split hero clásico de copy a la izquierda e imagen decorativa a la derecha sin interfaz real.",
+      "Hero excesivamente vacío con una sola frase aspiracional y CTA grande como elemento principal."
+    ]
+  },
+  "section_topology": {
+    "preferred_sequence": [
+      "Consola viva de marca en primer viewport",
+      "Mapa del sistema: identidad, reglas, assets, componentes, permisos",
+      "Flujo operativo: crear, gobernar, distribuir, actualizar",
+      "Specimens técnicos: tokens, variantes, casos de uso y previews responsive",
+      "Governance premium: roles, aprobaciones, versiones, auditoría",
+      "Integraciones y entrega: links, embeds, exportaciones, handoff",
+      "CTA final como activación de sistema o demo guiada"
+    ],
+    "avoid_sequence": [
+      "Problema emocional amplio",
+      "Promesa aspiracional genérica",
+      "Tres beneficios en cards iguales",
+      "Testimonios antes de demostrar el sistema",
+      "Pricing o CTA agresivo demasiado temprano",
+      "FAQ larga como cierre principal"
+    ]
+  },
+  "surface_strategy": {
+    "backgrounds": "Fondos limpios, fríos y técnicos: blanco óptico, gris muy claro o negro profundo usado con intención. Las bandas deben sentirse como planos de trabajo, no como decoración.",
+    "cards": "Cards solo para módulos funcionales: reglas, assets, tokens, roles, estados. Radio bajo, jerarquía precisa, metadata visible y densidad de interfaz.",
+    "borders": "Bordes finos y constantes como infraestructura visual. Usar divisores, líneas de retícula y contornos técnicos para ordenar, no para adornar.",
+    "depth": "Profundidad mínima. Evitar sombras suaves de startup. Preferir capas planas, contraste tipográfico, estados, tabs, tablas y contenedores de herramienta."
+  },
+  "cta_rhythm": {
+    "frequency": "Baja-media y controlada: CTA primario en hero, uno contextual tras demostrar el workflow, uno final. No repetir CTA en cada sección.",
+    "style": "CTAs sobrios, rectangulares, precisos, con lenguaje de acción profesional: solicitar demo, ver sistema, auditar marca, activar brandbook.",
+    "avoid": "Evitar botones grandes, redondeados y cálidos; evitar CTAs emocionales tipo 'Empieza tu viaje' o repetición insistente de conversión."
+  },
+  "rationale": "La marca vende rigor y gobierno de identidad, por lo que la estructura debe comportarse como un producto técnico de diseño: retícula visible, densidad controlada, previews funcionales y secuencias que prueban sistema antes que prometer inspiración. Esto fuerza un esqueleto de consola/documentación viva y evita la plantilla SaaS genérica de hero emocional, cards de beneficios y CTA repetitivo."
+}

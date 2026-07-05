@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian | Brandbook digital vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-50: #eff2fd;
+      --brand-100: #dbe1fa;
+      --brand-200: #b7c4f5;
+      --brand-300: #8297ed;
+      --brand-400: #4c6ae6;
+      --brand-500: #2348e0;
+      --brand-600: #1836ad;
+      --brand-700: #122881;
+      --brand-800: #0d1d5d;
+      --brand-900: #08123a;
+      --brand: #2348e0;
+      --brand-ink: #122881;
+      --accent: #2348e0;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-text: 'Inter', system-ui, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #f8f9fc;
+      color: #0b1020;
+      font-family: var(--font-text);
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, rgba(8,18,58,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(8,18,58,.045) 1px, transparent 1px);
+      background-size: calc(100vw / 12) 88px;
+      opacity: .65;
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248,249,252,.92);
+      border-bottom: 1px solid #d9deeb;
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--brand-900);
+    }
+
+    .mk {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      color: #3c455e;
+      transition: color .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    nav a:hover {
+      color: var(--brand);
+      border-color: #cbd3e6;
+      background: #ffffff;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 86px 0;
+      border-bottom: 1px solid #d9deeb;
+    }
+
+    .split {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--brand);
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      line-height: 1.02;
+      letter-spacing: 0;
+      color: var(--brand-900);
+    }
+
+    h1 {
+      max-width: 620px;
+      font-size: clamp(46px, 7vw, 88px);
+      font-weight: 700;
+    }
+
+    h2 {
+      max-width: 760px;
+      font-size: clamp(34px, 4.5vw, 58px);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: #384158;
+    }
+
+    .lead {
+      max-width: 520px;
+      margin-top: 24px;
+      font-size: 18px;
+      color: #283149;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .button:hover {
+      background: var(--brand-700);
+      border-color: var(--brand-700);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--brand-ink);
+      border-color: #b8c2d8;
+    }
+
+    .button.secondary:hover {
+      background: #ffffff;
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .brandbook {
+      background: #ffffff;
+      border: 1px solid #cbd3e6;
+    }
+
+    .surface-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-bottom: 1px solid #d9deeb;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #566179;
+    }
+
+    .status {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .surface-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .panel {
+      min-height: 188px;
+      padding: 22px;
+      border-right: 1px solid #d9deeb;
+      border-bottom: 1px solid #d9deeb;
+    }
+
+    .panel:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .panel:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    .panel-label {
+      margin-bottom: 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--brand);
+      text-transform: uppercase;
+    }
+
+    .token-row,
+    .rule-row,
+    .asset-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid #e7ebf4;
+      font-size: 13px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #5d6680;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .swatch {
+      aspect-ratio: 1;
+      border: 1px solid #cbd3e6;
+    }
+
+    .s1 { background: var(--brand-500); }
+    .s2 { background: var(--brand-100); }
+    .s3 { background: var(--brand-900); }
+    .s4 { background: #ffffff; }
+
+    .system-map {
+      display: grid;
+      gap: 36px;
+    }
+
+    .map-canvas {
+      position: relative;
+      min-height: 520px;
+      border: 1px solid #cbd3e6;
+      background:
+        linear-gradient(to right, #e4e8f1 1px, transparent 1px),
+        linear-gradient(to bottom, #e4e8f1 1px, transparent 1px),
+        #ffffff;
+      background-size: 25% 100%, 100% 33.333%;
+      overflow: hidden;
+    }
+
+    .node {
+      position: absolute;
+      width: min(230px, 38%);
+      padding: 16px;
+      border: 1px solid #aeb9cf;
+      background: #ffffff;
+    }
+
+    .node strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+      color: var(--brand-900);
+    }
+
+    .node span {
+      display: block;
+      font-size: 13px;
+      color: #485269;
+    }
+
+    .node.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .node.primary strong,
+    .node.primary span {
+      color: #ffffff;
+    }
+
+    .n1 { left: 5%; top: 12%; }
+    .n2 { left: 38%; top: 8%; }
+    .n3 { right: 5%; top: 22%; }
+    .n4 { left: 16%; bottom: 14%; }
+    .n5 { left: 43%; bottom: 23%; }
+    .n6 { right: 8%; bottom: 10%; }
+
+    .line {
+      position: absolute;
+      height: 1px;
+      background: var(--brand);
+      transform-origin: left center;
+      opacity: .8;
+    }
+
+    .l1 { left: 25%; top: 23%; width: 18%; transform: rotate(-8deg); }
+    .l2 { left: 58%; top: 22%; width: 18%; transform: rotate(16deg); }
+    .l3 { left: 28%; top: 62%; width: 18%; transform: rotate(-19deg); }
+    .l4 { left: 58%; top: 61%; width: 19%; transform: rotate(18deg); }
+    .l5 { left: 47%; top: 34%; width: 16%; transform: rotate(84deg); }
+
+    .technical-grid {
+      display: grid;
+      gap: 34px;
+    }
+
+    .grid-index {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #cbd3e6;
+      border-left: 1px solid #cbd3e6;
+      background: #ffffff;
+    }
+
+    .grid-cell {
+      min-height: 168px;
+      padding: 18px;
+      border-right: 1px solid #cbd3e6;
+      border-bottom: 1px solid #cbd3e6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cell-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--brand);
+    }
+
+    .cell-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brand-900);
+    }
+
+    .process-rail {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: 54px;
+      align-items: start;
+    }
+
+    .rail {
+      display: grid;
+      border-top: 1px solid #cbd3e6;
+      background: #ffffff;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 22px;
+      padding: 28px 0;
+      border-bottom: 1px solid #cbd3e6;
+    }
+
+    .step-number {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--brand);
+    }
+
+    .step p {
+      margin-top: 8px;
+      max-width: 560px;
+    }
+
+    .decision-surface {
+      background: #ffffff;
+      border: 1px solid #cbd3e6;
+    }
+
+    .decision-head {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 36px;
+      padding: 32px;
+      border-bottom: 1px solid #cbd3e6;
+      align-items: end;
+    }
+
+    .decision-head p {
+      max-width: 440px;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .decision-col {
+      min-height: 260px;
+      padding: 24px;
+      border-right: 1px solid #cbd3e6;
+    }
+
+    .decision-col:last-child {
+      border-right: 0;
+    }
+
+    .decision-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .decision-col li {
+      padding-top: 12px;
+      border-top: 1px solid #e7ebf4;
+      color: #384158;
+      font-size: 14px;
+    }
+
+    .final-action {
+      padding: 24px 32px 32px;
+      border-top: 1px solid #cbd3e6;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      body::before {
+        background-size: 100% 78px;
+      }
+
+      .header-inner {
+        min-height: 68px;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px 0;
+      }
+
+      nav {
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .split,
+      .process-rail,
+      .decision-head {
+        grid-template-columns: 1fr;
+      }
+
+      .split {
+        min-height: auto;
+        align-items: start;
+      }
+
+      .surface-body,
+      .grid-index,
+      .decision-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel,
+      .panel:nth-child(2n),
+      .panel:nth-last-child(-n+2),
+      .decision-col {
+        border-right: 0;
+        border-bottom: 1px solid #d9deeb;
+      }
+
+      .map-canvas {
+        min-height: 680px;
+        background-size: 100% 25%, 100% 25%;
+      }
+
+      .node {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        width: calc(100% - 32px);
+        margin: 16px;
+      }
+
+      .line {
+        display: none;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .final-action {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#inicio" aria-label="Meridian inicio">
+        <svg class="mk" viewBox="0 0 400 400" aria-hidden="true"><path fill="#2348E0" d="M382.551 170 A185 185 0 0 0 230 17.449 L230 124 L170 124 L170 17.449 A185 185 0 0 0 17.449 170 Z"/><path fill="#2348E0" d="M382.551 230 A185 185 0 0 1 17.449 230 Z"/></svg>
+        <span>Meridian</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#producto">Producto</a>
+        <a href="#nosotros">Nosotros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="split" data-primitive="Split">
+      <div>
+        <p class="eyebrow">Aligned by design</p>
+        <h1>La coherencia de marca como sistema vivo.</h1>
+        <p class="lead">Meridian convierte estrategia, identidad y operación en un brandbook digital que guía decisiones reales. Coherencia, hecha simple.</p>
+        <div class="actions">
+          <a class="button" href="#demo">Solicitar demo</a>
+          <a class="button secondary" href="#indice">Ver sistema</a>
+        </div>
+      </div>
+
+      <div class="brandbook" aria-label="Superficie de brandbook vivo">
+        <div class="surface-top">
+          <span>Brandbook vivo / Meridian OS</span>
+          <span class="status">Gobierno activo</span>
+        </div>
+        <div class="surface-body">
+          <div class="panel">
+            <div class="panel-label">Tokens</div>
+            <h3>Cobalto, papel, tinta, línea</h3>
+            <div class="swatches" aria-hidden="true">
+              <span class="swatch s1"></span>
+              <span class="swatch s2"></span>
+              <span class="swatch s3"></span>
+              <span class="swatch s4"></span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-label">Reglas</div>
+            <div class="rule-row"><span class="mono">Logo</span><span>Uso inline, área clara y contraste validado.</span></div>
+            <div class="rule-row"><span class="mono">Voz</span><span>Clara, confiada, humana; explica el porqué.</span></div>
+          </div>
+          <div class="panel">
+            <div class="panel-label">Assets</div>
+            <div class="asset-row"><span class="mono">Core</span><span>Marca, tipografía, color y componentes.</span></div>
+            <div class="asset-row"><span class="mono">Canales</span><span>Plantillas listas para equipos y partners.</span></div>
+          </div>
+          <div class="panel">
+            <div class="panel-label">Aprobación</div>
+            <div class="token-row"><span class="mono">Roles</span><span>Dueño, editor, revisor y consumidor.</span></div>
+            <div class="token-row"><span class="mono">Estado</span><span>Reglas vigentes separadas de borradores.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="system-map" data-primitive="SystemMap">
+      <div>
+        <p class="eyebrow">Arquitectura del servicio</p>
+        <h2>Un mapa para conectar marca, operación y canales.</h2>
+      </div>
+      <div class="map-canvas" aria-label="Mapa del sistema Meridian">
+        <span class="line l1"></span>
+        <span class="line l2"></span>
+        <span class="line l3"></span>
+        <span class="line l4"></span>
+        <span class="line l5"></span>
+        <div class="node n1"><strong>Estrategia</strong><span>Principios, posicionamiento y criterios de decisión.</span></div>
+        <div class="node n2 primary"><strong>Brandbook digital</strong><span>Fuente viva de reglas, activos y control.</span></div>
+        <div class="node n3"><strong>Identidad</strong><span>Sistema visual y verbal aplicado con precisión.</span></div>
+        <div class="node n4"><strong>Permisos</strong><span>Roles claros para crear, revisar y publicar.</span></div>
+        <div class="node n5"><strong>Activos</strong><span>Archivos, plantillas y componentes listos para uso.</span></div>
+        <div class="node n6"><strong>Canales</strong><span>Marketing, ventas, producto, cultura y partners.</span></div>
+      </div>
+    </section>
+
+    <section id="producto" class="technical-grid" data-primitive="TechnicalGrid">
+      <div>
+        <p class="eyebrow">Índice técnico</p>
+        <h2>Los módulos esenciales del brandbook, ordenados para operar.</h2>
+      </div>
+      <div class="grid-index" aria-label="Índice técnico del brandbook">
+        <div class="grid-cell"><span class="cell-code">01</span><span class="cell-name">Fundamentos</span></div>
+        <div class="grid-cell"><span class="cell-code">02</span><span class="cell-name">Tokens</span></div>
+        <div class="grid-cell"><span class="cell-code">03</span><span class="cell-name">Componentes</span></div>
+        <div class="grid-cell"><span class="cell-code">04</span><span class="cell-name">Plantillas</span></div>
+        <div class="grid-cell"><span class="cell-code">05</span><span class="cell-name">Reglas de uso</span></div>
+        <div class="grid-cell"><span class="cell-code">06</span><span class="cell-name">Aprobaciones</span></div>
+        <div class="grid-cell"><span class="cell-code">07</span><span class="cell-name">Distribución</span></div>
+        <div class="grid-cell"><span class="cell-code">08</span><span class="cell-name">Evolución</span></div>
+      </div>
+    </section>
+
+    <section class="process-rail" data-primitive="ProcessRail">
+      <div>
+        <p class="eyebrow">Implementación</p>
+        <h2>De marca dispersa a sistema gobernable.</h2>
+      </div>
+      <div class="rail" aria-label="Workflow de implementación">
+        <div class="step">
+          <span class="step-number">01</span>
+          <div>
+            <h3>Auditar marca</h3>
+            <p>Revisamos estrategia, activos, usos reales y puntos donde la coherencia se rompe.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-number">02</span>
+          <div>
+            <h3>Estructurar sistema</h3>
+            <p>Convertimos criterios, reglas y componentes en una arquitectura clara para equipos.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-number">03</span>
+          <div>
+            <h3>Activar brandbook vivo</h3>
+            <p>Publicamos el sistema digital con activos, permisos y rutas de uso por canal.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-number">04</span>
+          <div>
+            <h3>Gobernar evolución</h3>
+            <p>Mantenemos reglas vigentes, decisiones trazables y crecimiento sin perder alineación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" data-primitive="StructuredSurface">
+      <div id="demo" class="decision-surface">
+        <div class="decision-head">
+          <div>
+            <p class="eyebrow">Superficie de decisión</p>
+            <h2>Para marcas que necesitan operar con una sola versión de la verdad.</h2>
+          </div>
+          <p>Meridian funciona cuando la identidad ya no puede depender de archivos sueltos, memoria interna o aprobaciones informales.</p>
+        </div>
+        <div class="decision-grid">
+          <div class="decision-col">
+            <h3>Alcance</h3>
+            <ul>
+              <li>Sistema de marca</li>
+              <li>Brandbook digital vivo</li>
+              <li>Gobierno de uso</li>
+            </ul>
+          </div>
+          <div class="decision-col">
+            <h3>Entrada</h3>
+            <ul>
+              <li>Marca activa</li>
+              <li>Activos existentes</li>
+              <li>Equipos con uso recurrente</li>
+            </ul>
+          </div>
+          <div class="decision-col">
+            <h3>Entregables</h3>
+            <ul>
+              <li>Arquitectura del sistema</li>
+              <li>Biblioteca de reglas</li>
+              <li>Activos y plantillas</li>
+            </ul>
+          </div>
+          <div class="decision-col">
+            <h3>Decisión</h3>
+            <ul>
+              <li>Solicitar demo</li>
+              <li>Auditar marca</li>
+              <li>Definir roadmap</li>
+            </ul>
+          </div>
+        </div>
+        <div class="final-action">
+          <a class="button" href="#inicio">Solicitar auditoría de marca</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

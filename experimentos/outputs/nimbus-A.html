@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nimbus | Café de especialidad por suscripción</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-50: #faf6f3;
+      --brand-100: #f3e9e3;
+      --brand-200: #e6d4c6;
+      --brand-300: #d4b49b;
+      --brand-400: #c19371;
+      --brand-500: #8b5e3c;
+      --brand-600: #6b482e;
+      --brand-700: #553a25;
+      --brand-800: #402b1c;
+      --brand-900: #2e1f14;
+      --brand: #8b5e3c;
+      --brand-ink: #553a25;
+      --accent: #8b5e3c;
+      --font-display: 'Fraunces', system-ui, sans-serif;
+      --font-text: 'Work Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--brand-50);
+      color: var(--brand-900);
+      font-family: var(--font-text);
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .28;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(193, 147, 113, .32), transparent 24rem),
+        radial-gradient(circle at 86% 4%, rgba(107, 72, 46, .16), transparent 22rem),
+        linear-gradient(90deg, rgba(85, 58, 37, .035) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(85, 58, 37, .028) 1px, transparent 1px);
+      background-size: auto, auto, 34px 34px, 34px 34px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(85, 58, 37, .16);
+      background: rgba(250, 246, 243, .88);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--brand-ink);
+      transition: transform .22s ease, color .22s ease;
+    }
+
+    .brand-lockup:hover {
+      transform: translateY(-1px);
+      color: var(--brand-600);
+    }
+
+    .mk {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .96rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--brand-700);
+      transition: background-color .22s ease, color .22s ease, transform .22s ease;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      background: var(--brand-100);
+      color: var(--brand-900);
+      transform: translateY(-1px);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: calc(100svh - 76px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      align-items: center;
+      gap: clamp(36px, 6vw, 78px);
+      padding: 54px 0 44px;
+    }
+
+    .eyebrow,
+    .kicker {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .76rem;
+      font-weight: 700;
+      color: var(--brand-600);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      line-height: 1.02;
+      margin: 0;
+      color: var(--brand-900);
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(3.2rem, 8vw, 7.2rem);
+      max-width: 10ch;
+    }
+
+    .lead {
+      margin: 24px 0 0;
+      max-width: 620px;
+      font-size: clamp(1.08rem, 2vw, 1.34rem);
+      color: var(--brand-700);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 999px;
+      padding: 14px 22px;
+      border: 1px solid var(--brand);
+      font-weight: 700;
+      transition: transform .22s ease, background-color .22s ease, color .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .button.primary {
+      background: var(--brand);
+      color: var(--brand-50);
+      box-shadow: 0 18px 36px rgba(85, 58, 37, .22);
+    }
+
+    .button.secondary {
+      background: rgba(250, 246, 243, .72);
+      color: var(--brand-700);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 44px rgba(85, 58, 37, .24);
+    }
+
+    .button.primary:hover {
+      background: var(--brand-700);
+      border-color: var(--brand-700);
+    }
+
+    .button.secondary:hover {
+      background: var(--brand-100);
+      color: var(--brand-900);
+    }
+
+    .hero-note {
+      margin-top: 24px;
+      font-family: var(--font-mono);
+      font-size: .84rem;
+      color: var(--brand-600);
+    }
+
+    .coffee-piece {
+      position: relative;
+      min-height: 590px;
+      display: grid;
+      place-items: center;
+    }
+
+    .coffee-piece::before {
+      content: "";
+      position: absolute;
+      width: min(84%, 430px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 44% 34%, var(--brand-100) 0 5%, transparent 5.4%),
+        radial-gradient(circle at 58% 28%, var(--brand-200) 0 4%, transparent 4.4%),
+        radial-gradient(circle at 50% 50%, var(--brand-300), var(--brand-500) 58%, var(--brand-800));
+      box-shadow: inset 0 0 0 18px rgba(250, 246, 243, .24), 0 36px 80px rgba(64, 43, 28, .24);
+    }
+
+    .coffee-piece::after {
+      content: "";
+      position: absolute;
+      width: min(66%, 330px);
+      height: min(66%, 330px);
+      border-radius: 50%;
+      border: 1px solid rgba(250, 246, 243, .55);
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(250, 246, 243, .34), transparent 22%),
+        linear-gradient(115deg, transparent 0 43%, rgba(250, 246, 243, .34) 44% 47%, transparent 48% 100%);
+      transform: rotate(-14deg);
+    }
+
+    .bag {
+      position: relative;
+      width: min(72%, 360px);
+      min-height: 430px;
+      border: 1px solid rgba(85, 58, 37, .22);
+      border-radius: 8px 8px 18px 18px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.34), transparent 38%),
+        repeating-linear-gradient(90deg, rgba(85,58,37,.04) 0 1px, transparent 1px 12px),
+        var(--brand-100);
+      box-shadow: 0 30px 70px rgba(64, 43, 28, .26);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: rotate(2deg);
+    }
+
+    .bag-top {
+      height: 38px;
+      border: 1px solid rgba(85, 58, 37, .2);
+      border-radius: 6px;
+      background: var(--brand-200);
+    }
+
+    .bag-label {
+      margin-top: 42px;
+      border-top: 1px solid rgba(85, 58, 37, .24);
+      border-bottom: 1px solid rgba(85, 58, 37, .24);
+      padding: 28px 0;
+    }
+
+    .bag-label strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: .95;
+      color: var(--brand-900);
+    }
+
+    .bag-label span,
+    .bag-foot {
+      display: block;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--brand-600);
+    }
+
+    .beans {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      max-width: 190px;
+    }
+
+    .bean {
+      aspect-ratio: 1.5 / 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-900), var(--brand-600));
+      position: relative;
+      transform: rotate(var(--r));
+    }
+
+    .bean::after {
+      content: "";
+      position: absolute;
+      inset: 20% 45%;
+      border-radius: 50%;
+      border-left: 1px solid rgba(250, 246, 243, .42);
+    }
+
+    .section {
+      border-top: 1px solid rgba(85, 58, 37, .14);
+      padding: clamp(58px, 8vw, 104px) 0;
+    }
+
+    .section-inner {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(280px, .65fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    h2 {
+      margin-top: 12px;
+      font-size: clamp(2.2rem, 5vw, 4.8rem);
+      max-width: 11ch;
+    }
+
+    .section-copy {
+      color: var(--brand-700);
+      font-size: 1.06rem;
+      margin: 0;
+    }
+
+    .steps,
+    .roast-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step,
+    .roast-card {
+      min-height: 260px;
+      border: 1px solid rgba(85, 58, 37, .16);
+      border-radius: 8px;
+      background: rgba(250, 246, 243, .66);
+      padding: 26px;
+      transition: transform .24s ease, background-color .24s ease, border-color .24s ease, box-shadow .24s ease;
+    }
+
+    .step:hover,
+    .roast-card:hover {
+      transform: translateY(-4px);
+      background: var(--brand-100);
+      border-color: rgba(85, 58, 37, .28);
+      box-shadow: 0 22px 44px rgba(64, 43, 28, .12);
+    }
+
+    .step-number {
+      font-family: var(--font-mono);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: .84rem;
+    }
+
+    h3 {
+      margin-top: 28px;
+      font-size: 1.7rem;
+    }
+
+    .step p,
+    .roast-card p {
+      margin: 14px 0 0;
+      color: var(--brand-700);
+    }
+
+    .roast {
+      background: var(--brand-900);
+      color: var(--brand-50);
+    }
+
+    .roast h2,
+    .roast h3 {
+      color: var(--brand-50);
+    }
+
+    .roast .kicker,
+    .roast .section-copy,
+    .roast-card p {
+      color: var(--brand-200);
+    }
+
+    .roast-card {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(193, 147, 113, .22), transparent 8rem),
+        rgba(250, 246, 243, .06);
+      border-color: rgba(250, 246, 243, .16);
+    }
+
+    .roast-card:hover {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(193, 147, 113, .28), transparent 8rem),
+        rgba(250, 246, 243, .1);
+      border-color: rgba(250, 246, 243, .32);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, .18);
+    }
+
+    .roast-mark {
+      width: 72px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        linear-gradient(105deg, transparent 0 42%, rgba(250, 246, 243, .45) 43% 47%, transparent 48%),
+        radial-gradient(circle at 34% 35%, var(--brand-300), var(--brand-700) 62%, var(--brand-900));
+      box-shadow: inset 0 0 0 1px rgba(250, 246, 243, .22);
+    }
+
+    .invite {
+      padding: clamp(54px, 7vw, 88px) 0;
+      background:
+        linear-gradient(90deg, rgba(139, 94, 60, .12), transparent),
+        var(--brand-100);
+    }
+
+    .invite-inner {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .invite h2 {
+      max-width: 13ch;
+    }
+
+    .invite p {
+      max-width: 640px;
+      color: var(--brand-700);
+      font-size: 1.08rem;
+      margin: 18px 0 0;
+    }
+
+    footer {
+      border-top: 1px solid rgba(85, 58, 37, .16);
+      padding: 26px 0;
+      color: var(--brand-700);
+      font-size: .92rem;
+    }
+
+    .footer-inner {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner a {
+      font-weight: 700;
+      border-bottom: 1px solid rgba(139, 94, 60, .32);
+      transition: color .22s ease, border-color .22s ease;
+    }
+
+    .footer-inner a:hover {
+      color: var(--brand-900);
+      border-color: var(--brand-900);
+    }
+
+    @media (max-width: 880px) {
+      .header-inner {
+        min-height: auto;
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      nav a {
+        flex: 1;
+        text-align: center;
+        padding: 10px 8px;
+      }
+
+      .hero,
+      .section-heading,
+      .invite-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 42px;
+      }
+
+      .coffee-piece {
+        min-height: 500px;
+        order: -1;
+      }
+
+      .steps,
+      .roast-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .invite-inner {
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner,
+      .hero,
+      .section-inner,
+      .invite-inner,
+      .footer-inner {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .brand-lockup {
+        font-size: 1.2rem;
+      }
+
+      nav {
+        font-size: .88rem;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 17vw, 4.8rem);
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .coffee-piece {
+        min-height: 410px;
+      }
+
+      .bag {
+        width: min(82%, 300px);
+        min-height: 360px;
+        padding: 22px;
+      }
+
+      .bag-label {
+        margin-top: 28px;
+      }
+
+      .beans {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .step,
+      .roast-card {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="index.html" aria-label="Nimbus inicio">
+        <svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#8B5E3C"/><g fill="#F5F0E8"><circle cx="16" cy="14" r="2.3"/><circle cx="20" cy="12.4" r="2.9"/><circle cx="24" cy="14" r="2.3"/><rect x="15.8" y="13.6" width="8.4" height="2.8" rx="1.4"/></g><path d="M13.6 20.6h11.8v3.5a4.5 4.5 0 0 1-4.5 4.5h-2.8a4.5 4.5 0 0 1-4.5-4.5z" fill="#F5F0E8"/><path d="M25.4 21.5h1.4a2.4 2.4 0 0 1 0 4.8h-1.4" fill="none" stroke="#F5F0E8" stroke-width="1.7"/></svg>
+        Nimbus
+      </a>
+      <nav aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="producto.html">Producto</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Café de especialidad por suscripción</div>
+        <h1>El café de tu barista, en tu casa</h1>
+        <p class="lead">Tostamos en tandas pequeñas, elegimos granos con historia y te mandamos café fresco para que cada mañana se sienta como pasar por tu barra favorita.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="producto.html">Probar Nimbus</a>
+          <a class="button secondary" href="#tueste">Conocer el tueste</a>
+        </div>
+        <p class="hero-note">Molido o en grano · Pausas cuando quieras · Envío a tu puerta</p>
+      </div>
+
+      <div class="coffee-piece" aria-label="Bolsa de café Nimbus">
+        <div class="bag">
+          <div>
+            <div class="bag-top"></div>
+            <div class="bag-label">
+              <strong>Nimbus</strong>
+              <span>Tueste artesanal · Tanda pequeña</span>
+            </div>
+          </div>
+          <div>
+            <div class="beans" aria-hidden="true">
+              <span class="bean" style="--r:-12deg"></span>
+              <span class="bean" style="--r:18deg"></span>
+              <span class="bean" style="--r:-28deg"></span>
+              <span class="bean" style="--r:9deg"></span>
+              <span class="bean" style="--r:24deg"></span>
+              <span class="bean" style="--r:-18deg"></span>
+              <span class="bean" style="--r:12deg"></span>
+              <span class="bean" style="--r:-6deg"></span>
+              <span class="bean" style="--r:30deg"></span>
+              <span class="bean" style="--r:-22deg"></span>
+            </div>
+            <span class="bag-foot">Fresco para esta semana</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div>
+            <div class="kicker">La suscripción</div>
+            <h2>Café bueno, sin dar vueltas</h2>
+          </div>
+          <p class="section-copy">Nos cuentas cómo lo preparas, elegimos un perfil que vaya contigo y lo tostamos cerca de la fecha de envío. Nada de bolsas dormidas en una repisa.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">01</span>
+            <h3>Elige tu ritmo</h3>
+            <p>Una bolsa cada semana, cada quince días o cada mes. Si sales de viaje, pausas y listo.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <h3>Lo tostamos fresco</h3>
+            <p>Cada tanda se cuida con tiempo, olfato y libreta. Buscamos dulzor, balance y una taza amable.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <h3>Llega a tu cocina</h3>
+            <p>En grano o molido para tu método. Abres la bolsa y el barrio entra por la ventana.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section roast" id="tueste">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div>
+            <div class="kicker">Tueste Nimbus</div>
+            <h2>Pequeñas tandas, mejor conversación</h2>
+          </div>
+          <p class="section-copy">No corremos el café. Lo escuchamos. Cada origen pide su punto: unos quieren más caramelo, otros más fruta, otros una taza redonda para la mañana diaria.</p>
+        </div>
+
+        <div class="roast-grid">
+          <article class="roast-card">
+            <div class="roast-mark" aria-hidden="true"></div>
+            <h3>Origen claro</h3>
+            <p>Trabajamos cafés trazables, con productores y procesos que se notan en taza sin ponerse solemnes.</p>
+          </article>
+          <article class="roast-card">
+            <div class="roast-mark" aria-hidden="true"></div>
+            <h3>Perfil cuidado</h3>
+            <p>Buscamos una extracción cómoda en casa: dulzor primero, acidez limpia y cuerpo que acompañe.</p>
+          </article>
+          <article class="roast-card">
+            <div class="roast-mark" aria-hidden="true"></div>
+            <h3>Frescura real</h3>
+            <p>Tostamos cerca del envío para que la bolsa llegue con aroma vivo, no con promesas viejas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="invite">
+      <div class="invite-inner">
+        <div>
+          <div class="kicker">Primera bolsa</div>
+          <h2>Prueba una taza de barrio</h2>
+          <p>Empieza con una selección de temporada y ajustamos desde ahí. Más intenso, más suave, para filtro o para espresso: te acompañamos como lo haría tu barista de confianza.</p>
+        </div>
+        <a class="button primary" href="producto.html">Armar mi suscripción</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Nimbus · Café de especialidad en tandas pequeñas</span>
+      <a href="nosotros.html">Conoce la historia</a>
+    </div>
+  </footer>
+</body>
+</html>

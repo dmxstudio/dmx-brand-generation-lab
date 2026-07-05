@@ -1,0 +1,46 @@
+{
+  "sections": [
+    {
+      "section_type": "Consola viva de marca / Primer viewport",
+      "layout_archetype": "Dashboard editorial en reticula desktop de 12 columnas: indice lateral 2 cols, columna estrategica 3 cols, superficie principal 7 cols con brandbook vivo, matriz de tokens, version activa, estados de aprobacion y canales publicados. En mobile, indice superior compacto y paneles apilados tipo documentacion tecnica.",
+      "grammar_rule_applied": "Hero permitido: dashboard/editor con H1 directo, navegacion lateral o indice persistente y proof estructural temprano. Alineacion izquierda estricta, densidad media-alta, fondos frios, bordes finos, CTAs sobrios.",
+      "purpose": "Presentar Meridian como sistema operativo de identidad, no como landing SaaS: mostrar desde el primer viewport el brandbook vivo, el estado de governance, la version actual del sistema, activos recientes y un CTA primario preciso: solicitar demo de sistema."
+    },
+    {
+      "section_type": "Mapa del sistema de identidad",
+      "layout_archetype": "Plano tecnico en subgrid 8+4: a la izquierda, tabla modular con territorios de identidad, reglas, assets, componentes, permisos y owners; a la derecha, panel de metadata con cobertura, gaps, dependencias y criticidad por canal.",
+      "grammar_rule_applied": "Secuencia preferida: mapa del sistema despues de la consola. Layout con subgrids de 4/6/8, divisores finos, listas numeradas, matrices y modulos funcionales. Evita feature cards genericas.",
+      "purpose": "Explicar que Meridian ordena la marca como arquitectura gobernable: que existe, quien lo controla, donde se usa, que reglas aplica y que partes necesitan revision."
+    },
+    {
+      "section_type": "Flujo operativo: crear, gobernar, distribuir, actualizar",
+      "layout_archetype": "Banda tecnica con timeline horizontal en desktop sobre 12 columnas, dividido en cuatro estaciones operativas con estados reales: brief, criterio, aprobacion, publicacion. Cada estacion incluye entradas, responsables, salidas y bloqueo de calidad. En mobile, secuencia numerada vertical.",
+      "grammar_rule_applied": "Secuencia preferida: flujo operativo. Densidad media-alta, ritmo por bandas tecnicas, informacion compacta y escaneable; CTA contextual solo despues de demostrar workflow.",
+      "purpose": "Mostrar el proceso de trabajo premium sin storytelling blando: como una decision de marca se convierte en regla, asset, componente distribuido y actualizacion trazable. CTA contextual: auditar marca."
+    },
+    {
+      "section_type": "Specimen tecnico de tokens y variantes",
+      "layout_archetype": "Laboratorio visual en reticula 6+6: specimen tipografico, escalas, color tokens, reglas de contraste, variantes de logo, layouts responsive y previews por canal. Panel inferior tipo inspector con codigo semantico, notas de uso y restricciones.",
+      "grammar_rule_applied": "Secuencia preferida: specimens tecnicos. Superficies limpias, cards solo como modulos funcionales, profundidad minima, tabs, tablas y contenedores de herramienta.",
+      "purpose": "Demostrar la calidad del sistema visual y su utilidad practica: no solo brandbook bonito, sino reglas aplicables, tokens auditables y previews que anticipan implementacion en producto, marketing y comunicacion interna."
+    },
+    {
+      "section_type": "Governance premium: roles, aprobaciones, versiones, auditoria",
+      "layout_archetype": "Panel de control oscuro o gris profundo con tabla de permisos en 8 columnas y rail lateral de actividad en 4 columnas. Incluye roles, scopes, versionado, aprobaciones pendientes, cambios recientes y trazabilidad por asset.",
+      "grammar_rule_applied": "Secuencia preferida: governance premium. Fondos frios usados con intencion, bordes constantes como infraestructura visual, alineacion izquierda, tablas sobre bloques emocionales.",
+      "purpose": "Posicionar Meridian para organizaciones que necesitan control real de marca: decisiones registradas, responsables visibles, versiones comparables y auditoria para evitar deriva visual entre equipos y canales."
+    },
+    {
+      "section_type": "Entrega e integraciones: links, embeds, exportaciones, handoff",
+      "layout_archetype": "Matriz de distribucion en 12 columnas con filas por destino: equipos internos, agencias, producto, ventas, eventos, partners. Columnas para link vivo, embed, paquete descargable, Figma, CMS, DAM y documentacion de handoff.",
+      "grammar_rule_applied": "Secuencia preferida: integraciones y entrega. Priorizar matrices, listas y paneles funcionales. CTA controlado, no repetido en cada seccion.",
+      "purpose": "Mostrar como el sistema sale de Meridian hacia el trabajo diario: brandbook compartible, assets actualizados, embeds, exports y handoff tecnico para reducir archivos sueltos y versiones contradictorias."
+    },
+    {
+      "section_type": "Activacion final: demo guiada del sistema",
+      "layout_archetype": "Cierre compacto en reticula 4+8: columna izquierda con decision clara y CTA rectangular; superficie derecha con checklist de activacion: auditoria inicial, mapa de identidad, migracion de assets, setup de governance, publicacion del brandbook vivo.",
+      "grammar_rule_applied": "CTA final como activacion de sistema o demo guiada. Frecuencia baja-media, lenguaje profesional, sin botones grandes redondeados ni copy emocional.",
+      "purpose": "Convertir sin romper el tono tecnico: invitar a una demo guiada donde se revisa el estado actual de la marca y se muestra como quedaria gobernada dentro de Meridian."
+    }
+  ]
+}

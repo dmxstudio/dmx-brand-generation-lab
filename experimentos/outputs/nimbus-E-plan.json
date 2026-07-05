@@ -1,0 +1,24 @@
+{
+  "sections": [
+    {
+      "section_type": "Hero portada editorial",
+      "purpose": "Presentar Nimbus como suscripción local de café de especialidad con una foto material de barra, manos y bolsa recién tostada; titular grande, subtítulo breve y metadatos visibles de frecuencia, tueste y entrega, con CTA directo a empezar suscripción."
+    },
+    {
+      "section_type": "Franja sensorial de cata",
+      "purpose": "Hacer tangible el café antes de explicar el modelo: una banda compacta con notas de sabor, origen del lote actual y nivel de tueste, tratada como ficha editorial con divisores finos y una imagen cercana de granos o taza."
+    },
+    {
+      "section_type": "Ritual de suscripción",
+      "purpose": "Explicar una sola cosa: cómo llega el café a casa. Tres pasos sobrios y espaciados: elegir perfil, Nimbus tuesta por lote, entrega recurrente; cerrar con CTA para elegir café."
+    },
+    {
+      "section_type": "Mesa de tueste",
+      "purpose": "Mostrar el oficio detrás de la suscripción: una escena del tostador, libreta de cata y control manual del proceso, con texto breve sobre tueste artesanal y enlace discreto al método."
+    },
+    {
+      "section_type": "Cafés de este mes y pedido",
+      "purpose": "Cerrar con selección concreta de 2-3 cafés actuales en fichas de origen/lote, suficiente para decidir sin saturar; CTA final de compra local: ver cafés de este mes o empezar suscripción."
+    }
+  ]
+}

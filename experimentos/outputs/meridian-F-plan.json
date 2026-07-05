@@ -1,0 +1,24 @@
+{
+  "sections": [
+    {
+      "primitive": "Split",
+      "section_purpose": "Hero de consola editorial: presentar Meridian como sistema operativo de marca con H1 directo, CTA primario sobrio y una superficie dominante de brandbook vivo que muestre tokens, reglas, assets y estado de gobierno sin métricas ficticias."
+    },
+    {
+      "primitive": "SystemMap",
+      "section_purpose": "Explicar la arquitectura del servicio: conectar estrategia, identidad, brandbook digital, activos, permisos y canales en un único mapa claro de nodos y relaciones."
+    },
+    {
+      "primitive": "TechnicalGrid",
+      "section_purpose": "Mostrar el índice técnico del brandbook: módulos esenciales como fundamentos, tokens, componentes, plantillas, reglas de uso, aprobaciones y distribución, con un solo dato por celda."
+    },
+    {
+      "primitive": "ProcessRail",
+      "section_purpose": "Describir el workflow de implementación en máximo cuatro pasos: auditar marca, estructurar sistema, activar brandbook vivo y gobernar evolución."
+    },
+    {
+      "primitive": "StructuredSurface",
+      "section_purpose": "Cerrar con una superficie funcional de decisión: alcance del servicio, criterios de entrada, entregables principales y CTA final para solicitar demo o auditoría de marca."
+    }
+  ]
+}

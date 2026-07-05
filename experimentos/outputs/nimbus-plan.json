@@ -1,0 +1,46 @@
+{
+  "sections": [
+    {
+      "section_type": "Portada editorial de suscripción",
+      "layout_archetype": "Hero tipo portada de revista en grid asimétrico de 12 columnas: fotografía amplia de barra, tostadora o mesa de cata ocupando fondo/banda principal; bloque de texto alineado a la izquierda con metadatos editoriales de frecuencia, tueste y entrega.",
+      "grammar_rule_applied": "Hero PERMITIDO: portada editorial con señal visual material del café/tostador; CTA presente en hero; evitar hero SaaS centrado, gradientes, mockups y tarjetas flotantes.",
+      "purpose": "Abrir con la oferta literal de Nimbus: suscripción de café de especialidad tostado en tandas pequeñas. Debe sentirse como entrar a una tostadora de barrio, con nombre grande, subtítulo breve y CTA directo: 'Empezar suscripción'."
+    },
+    {
+      "section_type": "Banda sensorial del lote de la semana",
+      "layout_archetype": "Franja compacta con divisores finos tipo regla editorial; notas de cata, origen, proceso, altura, tueste y fecha de tostado distribuidos como ficha impresa, no como cards de beneficios.",
+      "grammar_rule_applied": "Secuencia PREFERIDA: después de la portada, banda sensorial compacta con notas de sabor, tipo de tueste, origen o lote destacado; densidad media con información concreta.",
+      "purpose": "Hacer tangible el producto desde el inicio: por ejemplo 'Oaxaca lavado · caramelo, ciruela, cacao · tueste medio claro · tostado martes'. Funciona como primer anclaje material antes de hablar de planes."
+    },
+    {
+      "section_type": "Ritual de suscripción en mesa",
+      "layout_archetype": "Bloque editorial con tres pasos sobrios integrados en una mesa visual: elegir perfil, fijar frecuencia, recibir bolsa recién tostada. Incluir controles visibles de 250g/500g, semanal/quincenal/mensual y molido/grano entero.",
+      "grammar_rule_applied": "Cómo funciona la suscripción en 3 pasos sobrios, con controles/frecuencias visibles; CTA después de explicar funcionamiento; evitar marketing genérico de beneficios.",
+      "purpose": "Explicar el mecanismo de compra sin parecer SaaS. El foco es el ritual: Nimbus tuesta, selecciona y entrega café reciente según ritmo de consumo. CTA: 'Elegir mi café'."
+    },
+    {
+      "section_type": "Fichas de cata de cafés actuales",
+      "layout_archetype": "Grid editorial asimétrico: 2 o 3 fichas de lote con bordes limpios, radios pequeños y metadatos visibles; una imagen grande de bolsa, granos o libreta de cata intercalada entre fichas.",
+      "grammar_rule_applied": "Tarjetas solo para bolsas, lotes o planes; deben parecer fichas de cata o etiquetas de empaque. Secuencia PREFERIDA: selección actual de cafés o perfiles de sabor.",
+      "purpose": "Mostrar opciones concretas del mes: 'Brillante y floral', 'Dulce y redondo', 'Intenso para espresso'. Cada ficha incluye origen, proceso, notas, método recomendado y disponibilidad de tanda."
+    },
+    {
+      "section_type": "Tostador y tandas pequeñas",
+      "layout_archetype": "Sección alta con fotografía humana desplazada respecto al texto: manos revisando granos, tambor de tostadora, libreta de curva. Columna estrecha de relato y módulo lateral con datos de proceso.",
+      "grammar_rule_applied": "Bloque humano: tostador, barrio, método artesanal, pequeñas tandas; alternar relato humano, producto tangible y proceso visible; alineación izquierda con desplazamientos leves.",
+      "purpose": "Construir confianza desde el oficio, no desde logos. Explica quién tuesta, cuántos kilos por tanda, cómo se decide el punto de tueste y por qué el café llega con fecha reciente."
+    },
+    {
+      "section_type": "Ruta de barrio y entregas locales",
+      "layout_archetype": "Banda editorial compacta con mapa o fotografía de mostrador/banqueta, lista corta de zonas de entrega, horarios de tostado y una o dos citas breves de clientes locales integradas como notas marginales.",
+      "grammar_rule_applied": "Prueba social local: clientes, cafetería, entregas de barrio o citas cortas; evitar logos o métricas de confianza tempranas; profundidad mínima y divisores editoriales.",
+      "purpose": "Situar Nimbus en una comunidad real. La prueba social se siente local y humana: vecinos, cafetería aliada, pedidos de martes, entregas cercanas, sin bloque típico de testimonials."
+    },
+    {
+      "section_type": "Cierre de pedido con plan recomendado",
+      "layout_archetype": "Cierre de compra sobrio con una ficha principal de plan recomendado y una ficha secundaria de ajuste; datos visibles de cantidad, frecuencia, tipo de molienda, primer envío y precio. CTA sólido cálido.",
+      "grammar_rule_applied": "CTA presente en cierre; usar tarjetas solo para planes; evitar pricing table SaaS. Botones directos como 'Empezar suscripción' o 'Ver cafés de este mes'.",
+      "purpose": "Convertir después de haber mostrado café, ritual y oficio. Recomienda un plan concreto, por ejemplo '250g cada 15 días para 1 persona', y permite ajustar sin desplegar una tabla de precios corporativa."
+    }
+  ]
+}

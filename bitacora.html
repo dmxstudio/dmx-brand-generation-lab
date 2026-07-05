@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Bitácora de experimentos — DMXAiStudio</title>
+<style>
+  :root{
+    --paper:#F2F3F0; --paper-2:#FBFBF9; --ink:#191B1D; --ink-2:#585E64; --ink-3:#8B9095;
+    --line:#DBDCD5; --grid:rgba(39,71,84,.055); --accent:#274754; --accent-2:#3C6675; --accent-soft:#E6ECEE;
+    --nimbus:#8B5E3C; --meridian:#2348E0; --win:#3B6B4A; --win-soft:#E7EFE9; --lose:#A2493B; --lose-soft:#F3E7E4;
+    --serif:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,ui-serif,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,"Cascadia Code",Consolas,monospace;
+    --measure:68ch;
+  }
+  *{box-sizing:border-box}
+  .bg{
+    background-color:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px;
+    color:var(--ink); font-family:var(--sans); line-height:1.62;
+    -webkit-font-smoothing:antialiased; padding:0 20px;
+  }
+  .doc{max-width:864px;margin:0 auto;padding:64px 0 88px}
+  .prose{max-width:var(--measure)}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0}
+  h1{font-size:clamp(32px,5.4vw,50px);line-height:1.04;letter-spacing:-.02em}
+  h2{font-size:clamp(23px,3.4vw,30px);line-height:1.12;margin:0 0 6px}
+  h3{font-size:17px;font-weight:600}
+  p{margin:0 0 14px;color:var(--ink)}
+  .lede{font-size:19px;line-height:1.55;color:var(--ink-2)}
+  a{color:var(--accent-2);text-underline-offset:2px}
+  .mono{font-family:var(--mono)}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2)}
+  .muted{color:var(--ink-2)} .dim{color:var(--ink-3)}
+  b,strong{font-weight:650}
+
+  /* masthead */
+  .mast{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:8px}
+  .mast .eyebrow{display:block;margin-bottom:14px}
+  .decision{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:8px 15px;background:var(--ink);color:var(--paper-2);border-radius:2px;font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+  .decision .k{width:7px;height:7px;background:var(--win);border-radius:50%;flex:none}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+  .meta b{color:var(--ink);font-weight:500}
+
+  /* section rhythm */
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .rnd{display:flex;align-items:baseline;gap:16px;margin-bottom:20px}
+  .rnd .no{font-family:var(--mono);font-size:13px;color:var(--accent-2);letter-spacing:.1em;padding-top:4px;flex:none;width:74px}
+  .rnd .no span{display:block;font-size:32px;color:var(--ink);letter-spacing:-.02em;line-height:1}
+
+  /* hyp/method/result grid */
+  .hmr{display:grid;grid-template-columns:88px 1fr;gap:6px 18px;margin:18px 0;font-size:15px}
+  .hmr dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding-top:4px}
+  .hmr dd{margin:0;color:var(--ink)}
+  .hmr dd+dt{border-top:1px solid var(--line);padding-top:12px} .hmr dd{padding-bottom:2px}
+
+  /* verdict callout */
+  .verdict{display:flex;gap:13px;align-items:flex-start;margin-top:20px;padding:15px 18px;border-radius:3px;border:1px solid var(--line);background:var(--paper-2)}
+  .verdict.win{background:var(--win-soft);border-color:#CBDECF}
+  .verdict.lose{background:var(--lose-soft);border-color:#E7CFC9}
+  .verdict .mk{font-family:var(--mono);font-weight:700;font-size:15px;flex:none;line-height:1.5}
+  .verdict.win .mk{color:var(--win)} .verdict.lose .mk{color:var(--lose)}
+  .verdict p{margin:0;font-size:14.5px}
+  .verdict .who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:3px}
+
+  /* data table */
+  .tbl-wrap{overflow-x:auto;margin:22px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line)}
+  thead th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:500;border-bottom:1.5px solid var(--ink)}
+  td.n,th.n{text-align:center;font-family:var(--mono)}
+  col.win-col+*{}
+  td.win{background:var(--win-soft);font-weight:700;color:var(--ink)}
+  th.win{background:var(--win-soft);color:var(--ink)}
+  tbody tr:last-child td{border-bottom:none}
+  caption{caption-side:bottom;text-align:left;margin-top:10px;font-size:12.5px;color:var(--ink-3);font-family:var(--mono)}
+
+  /* distinction bars */
+  .bars{display:flex;flex-direction:column;gap:9px;margin:18px 0;max-width:440px}
+  .bar-row{display:flex;align-items:center;gap:12px}
+  .bar-row .lab{font-family:var(--mono);font-size:13px;width:96px;flex:none;color:var(--ink-2)}
+  .bar-row .lab b{color:var(--ink)}
+  .track{flex:1;height:20px;background:var(--paper-2);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+  .fill{height:100%;background:var(--accent)}
+  .bar-row .v{font-family:var(--mono);font-size:13px;width:66px;flex:none;color:var(--ink-2)}
+  .bar-row.hi .fill{background:var(--win)} .bar-row.hi .lab b{color:var(--win)}
+
+  /* swatch */
+  .sw{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:baseline;margin-right:5px}
+
+  /* two-col build lists */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .cols .card{border:1px solid var(--line);border-radius:4px;background:var(--paper-2);padding:18px 20px}
+  .cols .card h3{margin-bottom:12px;display:flex;align-items:center;gap:9px}
+  .cols .card h3 .tag{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 7px;border-radius:2px}
+  .card.build h3 .tag{background:var(--win-soft);color:var(--win)}
+  .card.avoid h3 .tag{background:var(--lose-soft);color:var(--lose)}
+  ul.list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+  ul.list li{padding-left:20px;position:relative;font-size:14.5px;line-height:1.5}
+  .card.build ul.list li::before{content:"+";position:absolute;left:0;color:var(--win);font-family:var(--mono);font-weight:700}
+  .card.avoid ul.list li::before{content:"\00d7";position:absolute;left:0;color:var(--lose);font-family:var(--mono);font-weight:700}
+
+  .keyline{border-left:2px solid var(--accent);padding:2px 0 2px 18px;margin:20px 0;font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--ink)}
+
+  .files{font-family:var(--mono);font-size:13px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:16px 18px;overflow-x:auto;color:var(--ink-2);line-height:1.85}
+  .files b{color:var(--ink);font-weight:500}
+  .foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+  @media(max-width:640px){
+    .rnd{gap:10px} .rnd .no{width:auto} .hmr{grid-template-columns:1fr;gap:2px 0} .hmr dd+dt{margin-top:8px}
+    .cols{grid-template-columns:1fr}
+  }
+</style>
+
+<div class="bg">
+<article class="doc">
+
+  <header class="mast">
+    <span class="eyebrow">DMXAiStudio · registro de laboratorio</span>
+    <h1>Bitácora de experimentos</h1>
+    <p class="lede prose" style="margin-top:16px">Seis rondas de generación con IA sobre dos marcas, para responder una pregunta: <em>¿cómo hacer que cada marca se sienta de sí misma, no un molde genérico?</em> Este es el registro honesto de qué probamos, qué midió cada arm, y por qué el resultado fue consolidar en el enfoque más simple.</p>
+    <div class="decision"><span class="k"></span> Decisión final&nbsp;·&nbsp;consolidar en A</div>
+    <div class="meta">
+      <span>Fecha&nbsp; <b>2026-07-05</b></span>
+      <span>Motor&nbsp; <b>Codex CLI · OAuth</b></span>
+      <span>Reasoning&nbsp; <b>high (constante)</b></span>
+      <span>Marcas&nbsp; <b><span class="sw" style="background:var(--nimbus)"></span>Nimbus</b> · <b><span class="sw" style="background:var(--meridian)"></span>Meridian</b></span>
+    </div>
+  </header>
+
+  <section>
+    <div class="prose">
+      <h2>Lo que perseguíamos</h2>
+      <p class="muted">El output inicial tenía tres problemas reales: no usaba los assets de la marca (fuentes, logos, color), las páginas internas no eran consistentes entre sí, y no había conexión visible del brief al estilo. Resuelto eso, quedó la pregunta de fondo:</p>
+      <p class="keyline">¿Cómo lograr que cada marca se sienta distinta y “de sí misma”, aunque cada página se genere por separado?</p>
+      <p class="muted">Cada ronda es un intento de responderla. El reasoning del modelo se mantuvo en <b>high</b> en todas, así que las diferencias entre arms vienen del método, no de más cómputo.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="rnd"><div class="no">RONDA<span>0</span></div><div class="prose" style="flex:1"><h2>El contrato de marca</h2><p class="muted">Un bloque visible con los datos aceptados brief→estilo: fuentes reales como <span class="mono">&lt;link&gt;</span> de Google Fonts, rampa de color exacta desde el hex de marca, logo SVG inline, y la voz. Cada página independiente recibe el mismo contrato.</p></div></div>
+    <div class="prose">
+      <dl class="hmr">
+        <dt>Hipótesis</dt><dd>El gap es de <em>assets y coherencia</em>: si el modelo recibe los datos aceptados y visibles, las páginas cohieren y usan la marca de verdad.</dd>
+        <dt>Resultado</dt><dd>Las 6 páginas cargan las fuentes, embeben el logo, usan el hex exacto y la voz. Coherencia intra-marca 8/8 · fidelidad al contrato 8/10 · slop bajo. <b>Pero</b> la distinción entre marcas quedó baja: “un template con dos pinturas”.</dd>
+      </dl>
+      <div class="verdict win"><span class="mk">✓</span><p><span class="who">Veredicto</span>El contrato arregló la queja original. <b>Este fue el win real</b>, y es lo que sostiene el enfoque A. La distinción quedó pendiente.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="rnd"><div class="no">RONDA<span>1</span></div><div class="prose" style="flex:1"><h2>Gramática de composición <span class="dim mono" style="font-size:16px">· B, C</span></h2><p class="muted">Si el gap era estructural, agregar una gramática por marca (arquetipo de hero, ritmo de secciones, esquinas) subiría la distinción. Clave: la gramática la <b>derivó el sistema</b> — Codex, desde adjetivos de estilo. No fue escrita a mano.</p></div></div>
+    <div class="prose">
+      <dl class="hmr">
+        <dt>Arms</dt><dd><b class="mono">B</b> = contrato + gramática derivada. &nbsp; <b class="mono">C</b> = B + un <em>section plan</em> que el sistema valida y rechaza si es genérico, antes de generar HTML.</dd>
+      </dl>
+      <p class="muted" style="margin-bottom:6px">Distinción entre marcas (jurado ciego, verificada en el código):</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">A <b>base</b></span><span class="track"><span class="fill" style="width:30%;background:var(--ink-3)"></span></span><span class="v">3&#8202;/&#8202;10 · molde</span></div>
+        <div class="bar-row"><span class="lab">B <b>gramática</b></span><span class="track"><span class="fill" style="width:60%"></span></span><span class="v">6&#8202;/&#8202;10 · divergen</span></div>
+        <div class="bar-row hi"><span class="lab">C <b>+ plan</b></span><span class="track"><span class="fill" style="width:80%"></span></span><span class="v">8&#8202;/&#8202;10 · distintos</span></div>
+      </div>
+      <p class="muted" style="font-size:14px"><b>Dos asteriscos honestos</b> (los halló la síntesis sola): <b>(1)</b> el gate de rechazo <em>nunca disparó</em> — los planes pasaron al primer intento, así que la mejora B→C es “hay un plan y se sigue”, no “el gate atajó un genérico”. <b>(2)</b> Techo 8/10: las armas comparten ADN generador; se diversifica el cuerpo, no el genoma.</p>
+      <div class="verdict lose"><span class="mk">✗</span><p><span class="who">Veredicto · el ojo de Luis</span><b>A gana.</b> B y C tienen “exceso de datos, se percibe como ruido, visualmente no suman”. El jurado premió la distinción; el ojo vio que vino a costa de la calidad. <em>Lección de método: los jueces de IA sesgan hacia “más estructura = mejor” — el sesgo malo cuando el problema es el exceso.</em></p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="rnd"><div class="no">RONDA<span>2</span></div><div class="prose" style="flex:1"><h2>Restraint vs primitivas <span class="dim mono" style="font-size:16px">· E, F</span></h2><p class="muted">¿El arreglo del ruido son las <em>primitivas de composición</em> (la tesis del documento externo), o basta con <em>restraint</em> (una regla de edición)? Experimento controlado: la única variable entre E y F son las primitivas.</p></div></div>
+    <div class="prose">
+      <dl class="hmr">
+        <dt>Arms</dt><dd><b class="mono">E</b> = gramática + restraint (≤5 secciones, una idea c/u, aire &gt; densidad, prohibido el data-dump). &nbsp; <b class="mono">F</b> = E + vocabulario de primitivas DMX, cada sección = una primitiva.</dd>
+        <dt>Determinista</dt><dd>El restraint <b>mató el ruido</b>: Meridian pasó de 51&nbsp;KB (C) a 20&nbsp;KB (E/F), 0 tablas. E y F casi idénticos en señales.</dd>
+      </dl>
+    </div>
+    <div class="tbl-wrap prose" style="max-width:520px">
+      <table>
+        <caption>Jurado recalibrado (penaliza ruido) · overall /10</caption>
+        <thead><tr><th>Marca</th><th class="n win">A</th><th class="n">E</th><th class="n">F</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sw" style="background:var(--nimbus)"></span>Nimbus</td><td class="n win">9</td><td class="n muted">5</td><td class="n muted">6</td></tr>
+          <tr><td><span class="sw" style="background:var(--meridian)"></span>Meridian</td><td class="n win">9</td><td class="n muted">6</td><td class="n muted">5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p class="muted" style="font-size:14px"><b>Primitivas = YAGNI:</b> F no supera a E de forma consistente. <b>Ningún arm supera a A</b> — el restraint quitó el ruido y aun así E/F perdieron.</p>
+      <div class="verdict lose"><span class="mk">✗</span><p><span class="who">Veredicto · el ojo de Luis</span><b>E:</b> “estructura más profesional, pero pierde el uniqueness de la marca, no respeta lineamientos, a media página se queda incompleta. <b>No tiene alma.</b>” &nbsp; <b>F:</b> “random, no sirve.”</p></div>
+      <p class="muted" style="margin-top:16px"><b>Hallazgo clave:</b> el ruido no era el único problema. Incluso limpios, E/F se leen como <em>chrome de UI simulada</em> (matrices, token-rows, system-maps), no como sitio de marca diseñado. Lo que hace ganar a A no es “menos datos” — es <b>prosa con voz de marca + ilustración CSS editorial</b>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <h2>Conclusión</h2>
+      <p>El contrato de marca (assets + voz) fue el <b>control correcto</b>. Cada capa de máquina estructural encima —gramática, plan, primitivas— <b>le quita el alma</b> y empuja el output hacia wireframe/dashboard. Probado en tres rondas, más el ojo de Luis, más el jurado recalibrado.</p>
+      <p class="keyline">La distinción de marca no vive en el esqueleto. Vive en el contenido: ilustración, voz, paleta.</p>
+      <p class="muted">Nimbus ya se distingue de Meridian por su CSS-art de café y su voz de barista, no por su layout. La palanca real es el contenido — la dirección opuesta a la que veníamos empujando.</p>
+      <div class="cols">
+        <div class="card build">
+          <h3><span class="tag">Construir</span></h3>
+          <ul class="list">
+            <li>Estilo-A: contrato de marca (fuentes / color / logo / voz) + generación ligera.</li>
+            <li>Guardarraíles: que la página no salga incompleta y respete los lineamientos.</li>
+            <li>Restraint como regla barata (límite útil, no palanca).</li>
+            <li>Si se explora: más ilustración, voz y paleta sobre estructura limpia.</li>
+          </ul>
+        </div>
+        <div class="card avoid">
+          <h3><span class="tag">No construir</span></h3>
+          <ul class="list">
+            <li>Gramática de composición como capa obligatoria.</li>
+            <li>Section-plan con enforcement (el gate nunca se probó necesario).</li>
+            <li>Librería de primitivas de composición (YAGNI confirmado).</li>
+            <li>El “Design OS” enterprise: fine-tuning, matriz BYOM, Figma Code Connect, 40 archivos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="prose">
+      <h2>Reproducir</h2>
+      <div class="files">
+Bridge&nbsp;&nbsp;&nbsp; <b>codex-bridge.ts</b> — middleware Vite en /api/generate · reasoning high<br>
+Contrato&nbsp; <b>src/lib/bookData.ts → compileBrandContract()</b> · cableado en Visualizer.tsx<br>
+Runners&nbsp;&nbsp; <b>scratchpad/experiment-abc.mjs</b> (A/B/C) · <b>experiment-ef.mjs</b> (E/F)<br>
+Servidor&nbsp; <b>scratchpad/serve-nocache.py</b> :8790<br><br>
+Salida&nbsp;&nbsp;&nbsp; <b>outputs/experiment/</b> — 10 páginas + gramáticas + planes (JSON)<br>
+Ganador&nbsp;&nbsp; <b>outputs/final/nimbus.html · meridian.html</b>
+      </div>
+    </div>
+    <p class="foot">Registro generado tras la sesión de experimentación · dos marcas · seis arms · un ganador: el más simple.</p>
+  </section>
+
+</article>
+</div>
+
+</body>
+</html>

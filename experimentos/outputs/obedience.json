@@ -1,0 +1,76 @@
+{
+  "nimbus": {
+    "A": {
+      "bytes": 20012,
+      "heroAsim": true,
+      "heroCenter": false,
+      "bgGrid": 1,
+      "pill": 2,
+      "square": 0,
+      "hover": 9,
+      "placeholder": false,
+      "hues": 11
+    },
+    "B": {
+      "bytes": 27784,
+      "heroAsim": true,
+      "heroCenter": false,
+      "bgGrid": 0,
+      "pill": 4,
+      "square": 1,
+      "hover": 3,
+      "placeholder": false,
+      "hues": 13
+    },
+    "C": {
+      "bytes": 31525,
+      "heroAsim": true,
+      "heroCenter": false,
+      "bgGrid": 2,
+      "pill": 2,
+      "square": 0,
+      "hover": 5,
+      "placeholder": false,
+      "hues": 11,
+      "planApproved": true,
+      "planTries": 1
+    }
+  },
+  "meridian": {
+    "A": {
+      "bytes": 26215,
+      "heroAsim": true,
+      "heroCenter": false,
+      "bgGrid": 1,
+      "pill": 0,
+      "square": 0,
+      "hover": 9,
+      "placeholder": false,
+      "hues": 13
+    },
+    "B": {
+      "bytes": 50811,
+      "heroAsim": true,
+      "heroCenter": false,
+      "bgGrid": 1,
+      "pill": 0,
+      "square": 0,
+      "hover": 7,
+      "placeholder": false,
+      "hues": 23
+    },
+    "C": {
+      "bytes": 39761,
+      "heroAsim": true,
+      "heroCenter": false,
+      "bgGrid": 0,
+      "pill": 0,
+      "square": 0,
+      "hover": 5,
+      "placeholder": false,
+      "hues": 34,
+      "planApproved": true,
+      "planTries": 1
+    }
+  }
+}
