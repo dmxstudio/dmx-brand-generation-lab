@@ -28,3 +28,4 @@ Por eso la conclusión del repo se enuncia como **"decidimos no construir X"**, 
 1. Jueces = modelo, no humano ni externo. Trátalos como una segunda opinión estructurada, no como prueba.
 2. Las métricas deterministas del repo (bytes, hues, sections, hover, esquinas) son **señales débiles** de calidad, no calidad.
 3. Rúbrica maleable: cambiarla movió el veredicto. Documentamos ambas versiones (la original y la recalibrada anti-ruido) precisamente por eso.
+4. **Los flags crudos no están recalibrados.** Algunas salidas traen booleanos del juez (p.ej. `enforcementHelped: true`) que la narrativa del repo **matiza o contradice** después (el gate nunca disparó, así que no es enforcement probado). Son el veredicto **original** del juez, no la conclusión final del repo — que vive en `README.md` y `BITACORA.md`.

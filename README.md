@@ -57,7 +57,7 @@ Hay una **tensión real entre alma y distinción estructural**, y el ojo pone el
 
 **Construir** — contrato de marca + generación ligera ("estilo-A"); guardarraíles de completitud y adherencia a lineamientos; restraint como regla barata; si se explora, ir por más ilustración/voz/paleta sobre estructura limpia.
 
-**No construir** (probado que daña o es innecesario) — gramática de composición obligatoria; section-plan con enforcement; librería de primitivas de composición; el "Design OS" enterprise (fine-tuning, matriz BYOM, Figma Code Connect, visual regression, 40 archivos de sistema).
+**No construir** (que se observó dañino o innecesario) — gramática de composición obligatoria; section-plan con enforcement; librería de primitivas de composición; el "Design OS" enterprise (fine-tuning, matriz BYOM, Figma Code Connect, visual regression, 40 archivos de sistema).
 
 ## Estructura del repo
 
